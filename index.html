@@ -337,12 +337,11 @@
   .mx-objs { transform: scale(var(--oz, 1)); transform-origin: 50% 45%; opacity: var(--oo, 1); }
   .mx-grid { --cell: calc(100cqw / var(--cols));
     background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 44v12M44 50h12' stroke='%23202020' stroke-width='1' vector-effect='non-scaling-stroke' fill='none'/%3E%3C/svg%3E"),
       linear-gradient(90deg, rgba(32,32,32,.22) 1px, transparent 1px),
       linear-gradient(rgba(32,32,32,.4) 1px, transparent 1px);
-    background-size: var(--cell) var(--cell), var(--cell) 100%, 100% var(--cell);
-    background-position: 0 calc(var(--cell) * -.4), calc(var(--cell) / 2) 0, 0 calc(var(--cell) * .6);
-    background-repeat: repeat, repeat-x, repeat-y; }
+    background-size: var(--cell) 100%, 100% var(--cell);
+    background-position: calc(var(--cell) / 2) 0, 0 calc(var(--cell) * .6);
+    background-repeat: repeat-x, repeat-y; }
   .obj { --cell: calc(100cqw / var(--cols)); --dx: 0px; --dy: 0px; --tw: 0deg;
     position: absolute; left: calc((var(--c) + .5) * var(--cell)); top: calc(var(--r) * var(--cell) + var(--cell) * .6);
     width: calc(var(--cell) * .86 * var(--s)); height: calc(var(--cell) * .9 * var(--s));
@@ -383,7 +382,7 @@
      spec bar on top, crop marks in the corners, Fig. captions.
      ========================================================= */
   .sheet { margin-inline: 0 !important; padding: clamp(36px, 5vw, 64px) var(--m) clamp(72px, 11vh, 120px); }
-  .sheet::before { content: ""; position: absolute; inset: 12px; pointer-events: none; background: currentColor; opacity: .5;
+  .sheet::before { display: none; content: ""; position: absolute; inset: 12px; pointer-events: none; background: currentColor; opacity: .5;
     --mk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13'%3E%3Cpath d='M6.5 0v13M0 6.5h13' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E");
     -webkit-mask: var(--mk) 0 0 / 13px 13px no-repeat, var(--mk) 100% 0 / 13px 13px no-repeat, var(--mk) 0 100% / 13px 13px no-repeat, var(--mk) 100% 100% / 13px 13px no-repeat;
             mask: var(--mk) 0 0 / 13px 13px no-repeat, var(--mk) 100% 0 / 13px 13px no-repeat, var(--mk) 0 100% / 13px 13px no-repeat, var(--mk) 100% 100% / 13px 13px no-repeat; }
@@ -732,7 +731,7 @@
     </figure>
     <div class="txt">
       <h3 id="h-io">Inside Out</h3>
-      <p class="big">₹499 to make. <em>₹2,200</em> to buy.</p>
+      <p class="big">It costs ₹499 to make and sells for <em>₹2,200</em>.</p>
       <p>We took the Agaro Signify steamer down to its last screw to see how you use it, how it works, what it’s made of and where the money goes. A group project.</p>
       <div class="end">
         <table class="spec">
@@ -750,7 +749,7 @@
   <div class="grid">
     <div class="txt">
       <h3 id="h-sr">Steam, Redrawn</h3>
-      <p class="line">Fill it. Hold it. Steam it.</p>
+      <p class="line">A steamer that keeps your hand away from the heat.</p>
       <p>The handle loop keeps your hand behind the hot head, the steam button sits under your thumb, and the weight stays low. Nine clay forms and six foam models got it there.</p>
       <table class="spec">
         <tr><td>Height</td><td><b>302 mm</b></td></tr>
@@ -777,15 +776,15 @@
     </div>
     <div class="copy">
       <div class="ch" data-in="-1" data-out="0.22">
-        <h2>Every part needs a reason to be there.</h2>
+        <h2>I wanted every part to have a reason to be there.</h2>
         <p>Here is the steamer I designed.</p>
       </div>
       <div class="ch" data-in="0.27" data-out="0.52">
-        <h2>Looks good in CAD. Now make it come apart.</h2>
+        <h2>Here’s what’s inside.</h2>
       </div>
       <div class="ch" data-in="0.56" data-out="0.84">
         <div class="k meta">Eleven parts, each with a job</div>
-        <h2>Fill it. Hold it. Steam it.</h2>
+        <h2>Made to be held for a long time.</h2>
         <p>I wanted a steamer you can hold for a long session without your hand going near the heat.</p>
       </div>
       <div class="ch" data-in="0.86" data-out="2">
@@ -834,7 +833,7 @@
     <div class="read">
       <div>
         <div class="lbl">Fig. 4.3 · The fix</div>
-        <p class="line">Small object. Big grip.</p>
+        <p class="line">A small add-on that gives your hand more to hold.</p>
         <p>A slide-on base adds length for your ring and little fingers, and a wider thumb pad stops the lever slipping. That fixes two of the four problems.</p>
       </div>
       <div>
@@ -851,8 +850,8 @@
     <h3 id="h-rb">Ritual,<br>Boxed</h3>
     <div class="side">
       <div>
-        <p class="line">Nine items and a fold-out guide to every step.</p>
-        <p>People weren’t skipping the ritual. They were skipping its meaning. This Ganesh Chaturthi kit carries the story, the order of steps and why each one matters.</p>
+        <p class="line">Everything you need for the pooja, and a guide to what each step means.</p>
+        <p>People still perform the ritual, but many don’t know what it means. This Ganesh Chaturthi kit carries the story, the order of steps and why each one matters.</p>
       </div>
       <div>
         <div class="sw" aria-label="Kit colours"><i style="background:#9C2823"></i><i style="background:#EF6D33"></i><i style="background:#A2B4C0"></i><i style="background:#822046"></i><i style="background:#3D702D"></i></div>
@@ -870,7 +869,7 @@
 <!-- SHEET 07 · ARCHIVE — three openable groups. Each tile opens the <dialog> with the same id further down.
      To add an image: put it in assets/archive/<group>/ and copy a <figure> line inside that group's dialog. -->
 <section class="sheet sp" id="archive" aria-labelledby="h-ar">
-  <h2 class="big" id="h-ar">Also in the archive</h2>
+  <h2 class="big" id="h-ar">More things I’ve made</h2>
   <ul class="grid arch">
     <li><button type="button" class="arch-open" data-gal="g-renders" aria-haspopup="dialog"><img src="assets/archive/cover-renders.webp" alt="Insect chess pieces on a teal board" loading="lazy"><b>Renders</b><span class="meta">Insect chess, teapot, office chair and digital sketches · 25 images</span><span class="open">Open</span></button></li>
     <li><button type="button" class="arch-open" data-gal="g-interactive" aria-haspopup="dialog"><img src="assets/archive/cover-interactive.webp" alt="Painted sun motif over a pair of eyes" loading="lazy"><b>Interactive visuals</b><span class="meta">Audio-reactive particles and face tracking · 6 images</span><span class="open">Open</span></button></li>
@@ -998,7 +997,7 @@
 <!-- SHEET 09 · CONTACT (cobalt) — put your email and links in place of "to come" -->
 <section class="sheet" id="contact" aria-labelledby="h-co">
   <div class="grid contact">
-    <h2 id="h-co">Open to internships and collaborations.</h2>
+    <h2 id="h-co">I’m looking for internships and collaborations.</h2>
     <div class="lines">
       <div><span>Email</span><a class="mail" href="mailto:kashika.iyengar1@gmail.com">kashika.iyengar1@gmail.com</a></div>
       <div><span>LinkedIn</span><a class="mail" href="https://www.linkedin.com/in/kashika-iyengar-02a76631a/" target="_blank" rel="noopener">linkedin.com/in/kashika-iyengar</a></div>
@@ -1015,10 +1014,10 @@
 {
   /* ---------------- 01 the truck ---------------- */
   const PROJECTS = [
-    { n: '01', t: 'Inside Out', type: 'Product analysis', line: '28 screws stood between us and the answer.', img: 'assets/agaro-exploded.webp', pos: '50% 50%', alt: 'Exploded view of the Agaro Signify steamer', href: 'inside-out.html', marks: 'KI-01 · TEARDOWN<br>MODEL 33654' },
-    { n: '02', t: 'Steam, Redrawn', type: 'Handheld garment steamer', line: 'A steamer built around the hand: balanced, clear of the heat, controls under the thumb.', img: 'assets/steamer-cmf.webp', pos: '50% 50%', alt: 'My steamer in eight colourways, standing together', href: 'steam-redrawn.html', marks: 'KI-02 · CAD + CMF<br>PROTOTYPE', cobalt: true },
-    { n: '03', t: 'CLIPO', type: 'Ergonomics study', line: 'Twenty hands. Four ways the cutter lets them down.', img: 'assets/clipo-render.webp', pos: '50% 50%', alt: 'Render of CLIPO', href: 'clipo.html', marks: 'KI-03 · HAND DATA<br>UNDER ₹100' },
-    { n: '04', t: 'Ritual, Boxed', type: 'Pooja kit packaging', line: 'Nine items and a fold-out guide to every step.', img: 'assets/pooja-prototype.webp', pos: '50% 45%', alt: 'The finished pooja kit prototype laid out on grass, with its fold-out guide', href: 'ritual-boxed.html', marks: 'KI-04 · PACKAGING<br>9 ITEMS' },
+    { n: '01', t: 'Inside Out', type: 'Product analysis', line: 'We opened it up to see where the money goes.', img: 'assets/agaro-exploded.webp', pos: '50% 50%', alt: 'Exploded view of the Agaro Signify steamer', href: 'inside-out.html', marks: 'KI-01 · TEARDOWN<br>MODEL 33654' },
+    { n: '02', t: 'Steam, Redrawn', type: 'Handheld garment steamer', line: 'I designed a steamer around the hand: it balances well, keeps your fingers away from the heat and puts the controls under your thumb.', img: 'assets/steamer-cmf.webp', pos: '50% 50%', alt: 'My steamer in eight colourways, standing together', href: 'steam-redrawn.html', marks: 'KI-02 · CAD + CMF<br>PROTOTYPE', cobalt: true },
+    { n: '03', t: 'CLIPO', type: 'Ergonomics study', line: 'We measured twenty hands to see where a nail cutter lets you down.', img: 'assets/clipo-render.webp', pos: '50% 50%', alt: 'Render of CLIPO', href: 'clipo.html', marks: 'KI-03 · HAND DATA<br>UNDER ₹100' },
+    { n: '04', t: 'Ritual, Boxed', type: 'Pooja kit packaging', line: 'Everything you need for the pooja, and a guide to what each step means.', img: 'assets/pooja-prototype.webp', pos: '50% 45%', alt: 'The finished pooja kit prototype laid out on grass, with its fold-out guide', href: 'ritual-boxed.html', marks: 'KI-04 · PACKAGING<br>9 ITEMS' },
   ];
   // stack positions in the 1200 × 460 drawing: two on the deck, two on top
   const SLOTS = [
