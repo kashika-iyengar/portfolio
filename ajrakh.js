@@ -150,11 +150,10 @@
   /* ---------------- 5  intermission A: not to scale ---------------- */
   const float = $('#akFloat');
   if (float && motion) {
-    const giant = $('.ak-giant', float), big = $('.ak-big', float), n1 = $('.n1', float);
+    const giant = $('.ak-giant', float), n1 = $('.n1', float);
     if (!phone) {
       gsap.timeline({ scrollTrigger: { trigger: float, start: 'top top', end: '+=170%', scrub: .7, pin: true, anticipatePin: 1 } })
         .fromTo(giant, { scale: .32, rotate: -24, xPercent: 55, yPercent: 10 }, { scale: 2.1, rotate: 9, xPercent: -25, yPercent: -6, ease: 'none', duration: 1 }, 0)
-        .fromTo(big, { xPercent: 0 }, { xPercent: -10, ease: 'none', duration: 1 }, 0)
         .fromTo(n1, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .12 }, .12);
     } else {
       gsap.fromTo(giant, { scale: .7, rotate: -12 }, { scale: 1.2, rotate: 6, ease: 'none',
@@ -337,5 +336,16 @@
       scrollTrigger: { trigger: '.ak-end', start: 'top 98%', once: true } });
   }
 
-  if (hasGsap) addEventListener('load', () => ScrollTrigger.refresh());
+  // Images further down load late and make the page taller. Re-measure every scroll trigger when the
+  // page height changes, or pinned scenes and the breather start and end in the wrong place (worst on phones).
+  if (hasGsap) {
+    addEventListener('load', () => ScrollTrigger.refresh());
+    let lastH = document.body.scrollHeight, t;
+    new ResizeObserver(() => {
+      const h = document.body.scrollHeight;
+      if (Math.abs(h - lastH) < 2) return;
+      lastH = h; clearTimeout(t);
+      t = setTimeout(() => ScrollTrigger.refresh(), 200);
+    }).observe(document.body);
+  }
 })();

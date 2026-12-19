@@ -81,11 +81,11 @@ h1:hover .ak-dot .lotus { opacity: 1; scale: 1; }
 /* A · the steamer, far too big */
 .ak-float { background: var(--paper); padding: 0; }
 .ak-float-stage { position: relative; height: 100vh; height: 100svh; padding: clamp(28px, 5vw, 64px) var(--m); }
-.ak-float .ak-big { position: relative; z-index: 1; font: 500 clamp(64px, 13vw, 220px)/.84 var(--head); letter-spacing: -.06em; margin: 0; color: var(--ink); }
+.ak-float .ak-big { position: relative; z-index: 3; font: 500 clamp(64px, 13vw, 220px)/.84 var(--head); letter-spacing: -.06em; margin: 0; color: var(--paper); mix-blend-mode: difference; pointer-events: none; }
 .ak-giant { position: absolute; z-index: 2; left: 52%; top: 50%; height: 86vh; width: auto; max-width: none; translate: -50% -50%; filter: drop-shadow(0 30px 40px rgba(32,32,32,.18)); will-change: transform; }
-.ak-note { position: absolute; z-index: 3; margin: 0; font: 400 13px/1.35 var(--body); max-width: 22ch; padding-left: 14px; border-left: 1px solid var(--vermilion); }
+.ak-note { position: absolute; z-index: 3; margin: 0; font: 400 13px/1.35 var(--body); max-width: 24ch; padding: 10px 14px; background: var(--paper); border-left: 2px solid var(--vermilion); }
 .ak-note b { display: block; font: 500 clamp(28px, 3vw, 44px)/1 var(--head); letter-spacing: -.03em; color: var(--vermilion); margin-bottom: 4px; }
-.ak-note.n1 { right: var(--m); top: 22%; }
+.ak-note.n1 { left: var(--m); bottom: 16vh; bottom: 16svh; }
 
 /* breather · between the last project and the pattern */
 .ak-breath { position: relative; background: var(--paper); }
@@ -155,7 +155,7 @@ footer { align-items: center; }
   .ak-band i { width: 26px; height: 26px; }
   .ak-float-stage { height: 92svh; }
   .ak-giant { height: 54svh; left: 56%; top: 50%; }
-  .ak-note.n1 { top: auto; bottom: 7%; right: var(--m); }
+  .ak-note.n1 { bottom: 5%; }
   .ak-field-txt, .ak-block { grid-column: 1 / -1; }
   .ak-block { max-width: 240px; margin-top: 32px; }
   .ak-jw { grid-column: 1 / -1; max-width: 320px; margin-bottom: 36px; }
