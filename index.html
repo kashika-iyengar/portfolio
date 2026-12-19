@@ -400,6 +400,22 @@
   /* 01 · the teardown now sits straight on the kraft */
   .s1 figure img { aspect-ratio: auto; object-fit: contain; mix-blend-mode: normal; filter: drop-shadow(0 10px 14px rgba(60,40,10,.18)); }
   .s1 { --loupe-bg: var(--kraft); }
+  .s1 .board img { display: block; }
+  .s1 .co i { background: var(--ink); box-shadow: 0 0 0 4px rgba(32,32,32,.14); }
+  .s1 .co s { background: var(--ink); }
+  .s1 .co span { background: var(--paper); color: var(--ink); max-width: 220px; }
+  .s1 .co span b { color: #1F5FB0; }
+  .s1 .board.zoom .co { opacity: 0; }
+  .co { transition: opacity .2s; }
+  /* phones: the dark sheet's empty panel folds away, the small line under the truck stays */
+  @media (max-width: 900px), (hover: none) and (pointer: coarse) {
+    .hero .info:empty { min-height: 0; margin: 0; }
+    .road .hint { display: flex !important; }
+    .s1 .board { width: min(100%, 300px); margin-inline: auto; }
+    .s1 .board img { aspect-ratio: auto !important; }
+    .s1 .co span { display: block; font-size: 10.5px; padding: 1px 6px; top: -8px; }
+    .s1 .co.r s, .s1 .co.l s { width: 16px; } .s1 .co.r span { left: 22px; } .s1 .co.l span { right: 22px; }
+  }
   .s2 { --loupe-bg: var(--placard); }
   .s4 { --loupe-bg: var(--marigold); }
 
@@ -549,7 +565,7 @@
       <!-- containers are added by script -->
     </div>
     <div class="ground"></div>
-    <div class="hint meta"><span>Four projects on board, one in each container.</span><span>Scroll for every object on one grid</span></div>
+    <div class="hint meta"><span>Four projects on board, one in each container.</span></div>
   </div>
 </header>
 
@@ -559,7 +575,7 @@
     <h2 id="mx-h">Object matrix</h2>
   </div>
   <div class="grid mx-intro">
-    <p>Everything I’ve taken apart, modelled or drawn, on one grid. <span class="hov">Point at an object to see where it’s from. Click to open its project.</span><span class="tap">Tap an object to open its project.</span></p>
+    <p>Everything I’ve taken apart, modelled or drawn, on one grid.</p>
     <div class="mx-filter" role="group" aria-label="Show objects from">
       <button type="button" data-f="all" aria-pressed="true">All<span>31</span></button>
       <button type="button" data-f="01" aria-pressed="false">Inside Out<span>10</span></button>
@@ -708,17 +724,20 @@
 <!-- SHEET 02 · INSIDE OUT (kraft) — edit title, line, paragraph, spec table, image -->
 <section class="sheet s1" id="inside-out" aria-labelledby="h-io">
   <div class="grid">
-    <figure data-loupe><img src="assets/work/inside-out/teardown-board.webp" alt="Every part of the Agaro Signify steamer laid out after our teardown" loading="lazy"><figcaption class="lbl">Fig. 2.1 · 28 screws, 2 washers, every part on the table</figcaption></figure>
+    <figure class="board" data-loupe><img src="assets/work/inside-out/teardown-board.webp" alt="Every part of the Agaro Signify steamer laid out after our teardown" loading="lazy">
+      <div class="co r" style="--x:14%;--y:9%;--len:44px"><i></i><s></s><span><b>01</b>Water tank, 260 ml</span></div>
+      <div class="co l" style="--x:79%;--y:40%;--len:56px"><i></i><s></s><span><b>02</b>Die-cast heating chamber</span></div>
+      <div class="co l" style="--x:62%;--y:53%;--len:30px"><i></i><s></s><span><b>03</b>28 screws, 2 washers</span></div>
+      <div class="co l" style="--x:49%;--y:92%;--len:50px"><i></i><s></s><span><b>04</b>Power plug</span></div>
+    </figure>
     <div class="txt">
       <h3 id="h-io">Inside Out</h3>
       <p class="big">₹499 to make. <em>₹2,200</em> to buy.</p>
       <p>We took the Agaro Signify steamer down to its last screw to see how you use it, how it works, what it’s made of and where the money goes. A group project.</p>
       <div class="end">
         <table class="spec">
-          <tr><td>Fasteners</td><td><b>28</b> screws, 2 washers</td></tr>
           <tr><td>Benchmarked</td><td><b>23</b> steamers, 8 direct</td></tr>
           <tr><td>User tests</td><td><b>8</b>, each over 18 steps</td></tr>
-          <tr><td>Cost to make</td><td><b>₹498.90</b> from a 53-line BOM</td></tr>
         </table>
         <a class="tlink" href="inside-out.html">Read the teardown</a>
       </div>
@@ -736,7 +755,6 @@
       <table class="spec">
         <tr><td>Height</td><td><b>302 mm</b></td></tr>
         <tr><td>Parts</td><td><b>21</b>, 14 custom</td></tr>
-        <tr><td>Finish</td><td>Grainy black ABS, frosted ice-blue tank</td></tr>
       </table>
       <a class="tlink" href="steam-redrawn.html">Read the project</a>
     </div>
@@ -746,7 +764,6 @@
       <div class="co r" style="--x:67%;--y:32%;--len:70px"><i></i><s></s><span><b>02</b>Steam button under your thumb</span></div>
       <div class="co l" style="--x:39%;--y:53%;--len:90px"><i></i><s></s><span><b>03</b>Open handle loop</span></div>
       <div class="co r" style="--x:75%;--y:78%;--len:36px"><i></i><s></s><span><b>04</b>Frosted tank shows the level</span></div>
-      <figcaption class="lbl">Fig. 3.1 · Final CMF, front and back. Scroll on to take it apart.</figcaption>
     </figure>
   </div>
 </section>
@@ -761,7 +778,7 @@
     <div class="copy">
       <div class="ch" data-in="-1" data-out="0.22">
         <h2>Every part needs a reason to be there.</h2>
-        <p>Here is the steamer I designed. Keep scrolling and it comes apart.</p>
+        <p>Here is the steamer I designed.</p>
       </div>
       <div class="ch" data-in="0.27" data-out="0.52">
         <h2>Looks good in CAD. Now make it come apart.</h2>
@@ -819,7 +836,6 @@
         <div class="lbl">Fig. 4.3 · The fix</div>
         <p class="line">Small object. Big grip.</p>
         <p>A slide-on base adds length for your ring and little fingers, and a wider thumb pad stops the lever slipping. That fixes two of the four problems.</p>
-        <p class="hint-hov lbl">Move across the render to scan it.</p><p class="hint-tap lbl">Drag across the render to scan it.</p>
       </div>
       <div>
         <a class="tlink" href="clipo.html">Read the study</a>
@@ -843,25 +859,11 @@
         <a class="tlink" href="ritual-boxed.html">Read the project</a>
       </div>
     </div>
-    <figure data-loupe><img src="assets/work/ritual-boxed/hero.webp" alt="The Ganesh Chaturthi pooja kit, opened up" loading="lazy"><figcaption class="lbl">Fig. 5.1 · The kit, opened up</figcaption></figure>
+    <figure data-loupe><img src="assets/work/ritual-boxed/hero.webp" alt="The Ganesh Chaturthi pooja kit, opened up" loading="lazy"></figure>
     <div class="cols">
       <div><b>71.3%</b>don’t know what the rituals mean</div>
-      <div><b>14 → 6</b>concepts, then a shortlist</div>
-      <div><b>9 items</b>from cloth to kapoor</div>
-      <div><b>1 guide</b>folds out, step by step</div>
+      <div><b>51.9%</b>say lack of time is the biggest barrier</div>
     </div>
-  </div>
-</section>
-
-<!-- SHEET 06 · THE WORK, COUNTED (black) -->
-<section class="sheet" id="numbers" aria-labelledby="h-nu">
-  <h2 class="big" id="h-nu">The work, counted</h2>
-  <div class="grid nums">
-    <div class="n"><strong data-count>28</strong><p>screws held the Agaro steamer shut.</p><p class="meta"><i style="--c:var(--kraft)"></i>01 Inside Out</p></div>
-    <div class="n"><strong data-count>20</strong><p>hands measured to find where a standard nail cutter fails.</p><p class="meta"><i style="--c:var(--blueprint)"></i>03 CLIPO</p></div>
-    <div class="n"><strong>9<small> + </small>6</strong><p>clay forms and foam models before one felt right.</p><p class="meta"><i style="--c:var(--ice)"></i>02 Steam, Redrawn</p></div>
-    <div class="n wide"><strong>₹499<small> vs </small>₹2,200</strong><p>what the Agaro costs to make, and what you pay for it.</p><p class="meta"><i style="--c:var(--kraft)"></i>01 Inside Out</p></div>
-    <div class="n"><strong>14<small> → </small>6</strong><p>pooja kit ideas, cut down to a shortlist.</p><p class="meta"><i style="--c:var(--marigold)"></i>04 Ritual, Boxed</p></div>
   </div>
 </section>
 
@@ -1047,7 +1049,7 @@
 
   let openI = -1;
   const touch = matchMedia('(hover: none)'), phone = matchMedia('(max-width: 900px), (hover: none) and (pointer: coarse)');
-  const idle = () => `<h3>Pick a container.</h3><p>${touch.matches ? 'Four projects on board. Tap one to see what’s inside.' : 'Each one holds a project. Open it to look inside.'}</p>`;
+  const idle = () => '';
   function show(i) {
     const p = PROJECTS[i];
     info.innerHTML = `<h3>${p.t}</h3><p>${p.line}</p>
