@@ -179,7 +179,9 @@
       .fromTo(bout, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .06 }, .33)
       .to(bstar, { scale: .7, rotate: 0, ease: 'sine.inOut', duration: .27 }, .33)
       .to([bout, bs], { opacity: 0, duration: .06 }, .62)
-      .to(bstar, { scale: cover, rotate: 90, ease: 'power2.in', duration: .38 }, .62);
+      .to(bstar, { scale: cover, rotate: 90, ease: 'power2.in', duration: .38 }, .62)
+      // whatever the screen, the stage itself ends in indigo, so the next section always follows on
+      .to($('.ak-breath-stage', breath), { backgroundColor: '#26335F', ease: 'none', duration: .12 }, .88);
   }
 
   /* ---------------- 6  intermission B: the block, then the field ---------------- */
