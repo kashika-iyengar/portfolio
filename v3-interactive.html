@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kashika Iyengar — Industrial designer · V3 Interactive</title>
+<meta name="claude:search" content="Five hero section design variations for an industrial designer portfolio website. Each page shows a different opening layout: a draggable desktop of project windows, a Swiss grid with a project index, an interactive sentence, a scroll-driven exploded product view and an auto-advancing story slider. Warm off-white ground, charcoal type, cobalt accents and real product photography.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* Variation 3 — the opening sentence is the interface. Point at a phrase, the project shows itself. */
+  .hero {
+    min-height: calc(100svh - 61px);
+    display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g);
+    grid-template-rows: auto 1fr auto;
+    padding: 22px var(--m) var(--m);
+    position: relative;
+  }
+  .top { grid-column: 1 / -1; display: flex; justify-content: space-between; }
+
+  .sentence {
+    grid-column: 1 / 11; align-self: center;
+    font: 500 clamp(32px, 4.5vw, 72px)/1.06 var(--head);
+    letter-spacing: -0.035em; margin: 0; max-width: 21ch;
+  }
+  .sentence .who { color: var(--grey); }
+  .p {
+    color: inherit; text-decoration: none; cursor: pointer;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1.5px; background-repeat: no-repeat; background-position: 0 92%;
+    transition: color .2s, background-size .35s var(--ease);
+  }
+  .p:hover, .p:focus-visible, .p.on { color: var(--cobalt); }
+  .sentence.active .p:not(.on) { color: rgba(32,32,32,.32); }
+
+  .foot {
+    grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g);
+    border-top: 1px solid var(--rule); padding-top: 14px; align-items: baseline;
+  }
+  .foot .status { grid-column: 1 / 7; }
+  .foot .status b { color: var(--cobalt); }
+  .foot .cta { grid-column: 10 / 13; justify-self: end; font-weight: 500; }
+
+  /* the floating card follows the pointer */
+  .peek {
+    position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none;
+    width: clamp(220px, 22vw, 340px);
+    opacity: 0; transform: translate3d(-999px, -999px, 0);
+    transition: opacity .25s var(--ease);
+  }
+  .peek.show { opacity: 1; }
+  .peek .img { position: relative; aspect-ratio: 4/5; background: var(--ph); overflow: hidden; }
+  .peek img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s; }
+  .peek img.on { opacity: 1; }
+  .peek .cap { display: flex; justify-content: space-between; background: var(--paper); padding: 8px 0 0; }
+
+  /* touch / small screens: a static frame under the sentence */
+  .still { display: none; }
+  @media (hover: none), (max-width: 760px) {
+    .peek { display: none; }
+    .sentence { grid-column: 1 / -1; margin-top: 28px; }
+    .still { display: block; grid-column: 1 / -1; margin: 28px 0 32px; }
+    .still .img { position: relative; aspect-ratio: 4/3; background: var(--ph); overflow: hidden; }
+    .still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s; }
+    .still img.on { opacity: 1; }
+    .still .cap { padding-top: 8px; display: flex; justify-content: space-between; gap: 12px; }
+    .foot .status { grid-column: 1 / -1; }
+    .foot .cta { grid-column: 1 / -1; justify-self: start; margin-top: 10px; }
+  }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#">Kashika Iyengar<span>Industrial designer, Mumbai</span></a>
+  <ul>
+    <li><a href="#work" aria-current="page">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main class="hero">
+  <div class="top meta"><span>Selected work</span><span class="num">4 projects</span></div>
+
+  <h1 class="sentence" id="sentence">
+    <span class="who">I’m Kashika, an industrial designer in Mumbai.</span>
+    I tore down <a class="p" href="#agaro" data-i="0">a ₹2,200 steamer</a>,
+    designed <a class="p" href="#steamer" data-i="1">a better one</a>,
+    tested <a class="p" href="#clipo" data-i="2">a nail cutter on twenty hands</a>
+    and packed <a class="p" href="#pooja" data-i="3">a festival into one box</a>.
+  </h1>
+
+  <div class="still" aria-hidden="true">
+    <div class="img">
+      <img src="assets/agaro.jpg" alt="">
+      <img class="on" src="assets/steamer-render.jpg" alt="" style="object-position:20% 55%">
+      <img src="assets/clipo.jpg" alt="">
+      <img src="assets/pooja.jpg" alt="">
+    </div>
+    <div class="cap meta" data-cap></div>
+  </div>
+
+  <div class="foot meta">
+    <p class="status" id="status" aria-live="polite">Point at an underlined phrase to see the project.</p>
+    <a class="cta tlink" href="#work" style="color:var(--ink)">See all work</a>
+  </div>
+</main>
+
+<div class="peek" id="peek" aria-hidden="true">
+  <div class="img">
+    <img src="assets/agaro.jpg" alt="">
+    <img src="assets/steamer-render.jpg" alt="" style="object-position:20% 55%">
+    <img src="assets/clipo.jpg" alt="" style="object-position:40% 50%">
+    <img src="assets/pooja.jpg" alt="" style="object-position:80% 50%">
+  </div>
+  <div class="cap meta" data-cap></div>
+</div>
+
+<div class="review">Variation 3 of 5 · Interactive<a href="v2-swiss.html">Prev</a><a href="v4-exploded.html">Next</a></div>
+
+<script>
+  const P = [
+    { n: '01', t: 'Inside Out', d: 'Agaro Signify, product analysis' },
+    { n: '02', t: 'Steam, Redrawn', d: 'Handheld garment steamer' },
+    { n: '03', t: 'CLIPO', d: 'Nail cutter ergonomics' },
+    { n: '04', t: 'Ritual, Boxed', d: 'Pooja kit for Phool' },
+  ];
+  const sentence = document.getElementById('sentence');
+  const phrases = [...document.querySelectorAll('.p')];
+  const peek = document.getElementById('peek');
+  const status = document.getElementById('status');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const set = i => {
+    phrases.forEach((p, k) => p.classList.toggle('on', k === i));
+    sentence.classList.toggle('active', i > -1);
+    document.querySelectorAll('.img').forEach(box => [...box.children].forEach((im, k) => im.classList.toggle('on', k === i)));
+    document.querySelectorAll('[data-cap]').forEach(c => c.innerHTML = i > -1 ? `<span><b>${P[i].n}</b> ${P[i].t}</span><span>${P[i].d}</span>` : '');
+    status.innerHTML = i > -1 ? `Now showing <b>${P[i].n} ${P[i].t}</b>. Click to open the case study.` : 'Point at an underlined phrase to see the project.';
+  };
+
+  // pointer-follow card, eased
+  let tx = -999, ty = -999, x = -999, y = -999;
+  addEventListener('pointermove', e => { tx = e.clientX + 24; ty = e.clientY - peek.offsetHeight * 0.55; });
+  const loop = () => {
+    const k = reduce ? 1 : 0.18;
+    x += (tx - x) * k; y += (ty - y) * k;
+    const maxX = innerWidth - peek.offsetWidth - 12;
+    const px = x > maxX ? tx - peek.offsetWidth - 48 : x;
+    peek.style.transform = `translate3d(${px}px, ${Math.max(12, Math.min(y, innerHeight - peek.offsetHeight - 12))}px, 0)`;
+    requestAnimationFrame(loop);
+  };
+  loop();
+
+  phrases.forEach((p, i) => {
+    p.addEventListener('pointerenter', () => { set(i); peek.classList.add('show'); });
+    p.addEventListener('pointerleave', () => { peek.classList.remove('show'); set(-1); });
+    p.addEventListener('focus', () => set(i));
+    p.addEventListener('blur', () => { if (matchMedia('(hover: hover) and (min-width: 761px)').matches) set(-1); });
+  });
+
+  // touch: first tap previews, second tap opens
+  if (matchMedia('(hover: none), (max-width: 760px)').matches) {
+    set(1);
+    phrases.forEach((p, i) => p.addEventListener('click', e => { if (!p.classList.contains('on')) { e.preventDefault(); set(i); } }));
+  }
+</script>
+</body>
+</html>

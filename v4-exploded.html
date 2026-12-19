@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kashika Iyengar — Industrial designer · V4 Exploded view</title>
+<meta name="claude:search" content="Five hero section design variations for an industrial designer portfolio website. Each page shows a different opening layout: a draggable desktop of project windows, a Swiss grid with a project index, an interactive sentence, a scroll-driven exploded product view and an auto-advancing story slider. Warm off-white ground, charcoal type, cobalt accents and real product photography.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* Variation 4 — the steamer starts closed, then opens up in real 3D depth as you scroll.
+     Eleven parts sit on different Z planes; the camera turns, so near parts slide past far ones. */
+  .nav { position: fixed; inset: 0 0 auto 0; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(8px); }
+  .track { height: 620vh; position: relative; }
+  .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; perspective: 1400px; perspective-origin: 62% 45%; }
+
+  /* layer 0 — giant type, slowest, furthest back */
+  .bigtype {
+    position: absolute; left: 0; top: 50%; white-space: nowrap; pointer-events: none;
+    font: 600 clamp(140px, 23vw, 380px)/0.8 var(--head); letter-spacing: -0.06em;
+    color: rgba(32,32,32,.055); will-change: transform;
+  }
+
+  /* layer 1 — the object, a real 3D scene */
+  .model {
+    position: absolute; left: 62%; top: 51%;
+    height: min(80svh, 840px); aspect-ratio: 1044 / 1672;
+    transform-style: preserve-3d; will-change: transform;
+  }
+  .part { position: absolute; transform-style: preserve-3d; will-change: transform, filter; }
+  .part img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+  .floor {
+    position: absolute; left: 46%; top: 94%; width: 64%; height: 5%;
+    translate: -50% -40%; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(32,32,32,.22), rgba(32,32,32,0));
+    will-change: transform, opacity;
+  }
+
+  .tag {
+    position: absolute; display: flex; align-items: center; white-space: nowrap;
+    font: 400 11px/1.25 var(--body); color: var(--ink); pointer-events: none;
+    opacity: 0; transition: opacity .45s var(--ease);
+  }
+  .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cobalt); flex: none; order: 1; }
+  .tag i { display: block; height: 1px; background: var(--ink); width: var(--w, 56px); order: 2; transform: scaleX(0); transform-origin: left; transition: transform .55s var(--ease); }
+  .tag span { order: 3; padding-left: 8px; }
+  .tag span em { font-style: normal; color: var(--grey); display: block; }
+  .tag.l { flex-direction: row-reverse; translate: calc(-100% + 3.5px) -50%; transform-origin: calc(100% - 3.5px) 50%; }
+  .tag.l i { transform-origin: right; }
+  .tag.l span { padding: 0 8px 0 0; text-align: right; }
+  .tag.r { translate: -3.5px -50%; transform-origin: 3.5px 50%; }
+  .tag.on { opacity: 1; }
+  .tag.on i { transform: none; }
+
+  /* layer 2 — copy, moves faster than the page */
+  .copy { position: absolute; left: var(--m); top: 0; bottom: 0; width: min(520px, 40vw); pointer-events: none; }
+  .ch { position: absolute; left: 0; right: 0; top: 50%; opacity: 0; will-change: transform, opacity; }
+  .ch.live { pointer-events: auto; }
+  .ch .k { margin-bottom: 18px; }
+  .ch h1, .ch h2 { font: 500 clamp(40px, 4.8vw, 80px)/0.95 var(--head); letter-spacing: -0.04em; margin: 0 0 24px; }
+  .ch h2 { font-size: clamp(34px, 3.8vw, 62px); }
+  .ch p { margin: 0 0 24px; max-width: 34ch; }
+  .ch .links { display: flex; gap: 28px; font-weight: 500; }
+  .ch .links a:first-child { color: var(--cobalt); }
+
+  /* progress rail */
+  .rail { position: absolute; right: var(--m); bottom: 28px; display: grid; gap: 8px; justify-items: end; }
+  .rail s { display: block; width: 160px; height: 1px; background: var(--rule); position: relative; text-decoration: none; }
+  .rail s::after { content: ""; position: absolute; inset: 0; background: var(--ink); transform: scaleX(var(--p, 0)); transform-origin: left; }
+  .rail .steps { display: flex; gap: 14px; }
+  .rail .steps span.on { color: var(--ink); }
+  .cue { position: absolute; left: var(--m); bottom: 28px; transition: opacity .4s; }
+
+  .after { padding: 20vh var(--m); border-top: 1px solid var(--rule); }
+
+  @media (max-width: 900px) {
+    .track { height: 500vh; }
+    .stage { perspective-origin: 50% 60%; }
+    .model { left: 50%; top: 64%; height: min(62svh, 560px); }
+    .copy { width: auto; right: var(--m); }
+    .ch { top: 84px !important; }
+    .tag[data-id=plate], .tag[data-id=heater], .tag[data-id=trigger] { display: none; }
+    .ch h1, .ch h2 { font-size: clamp(30px, 8.4vw, 44px); margin-bottom: 14px; }
+    .ch p { font-size: 14px; margin-bottom: 14px; }
+    .tag span em { display: none; }
+    .tag { font-size: 10px; }
+    .rail { display: none; }
+    .bigtype { top: 64%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .track { height: auto; }
+    .stage { position: relative; height: max(760px, 100svh); }
+  }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#">Kashika Iyengar<span>Industrial designer, Mumbai</span></a>
+  <ul>
+    <li><a href="#work" aria-current="page">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="track" id="track">
+  <main class="stage" id="stage">
+    <div class="bigtype" id="bigtype" aria-hidden="true">Steam, Redrawn</div>
+
+    <div class="model" id="model" role="img" aria-label="My garment steamer, first closed, then opened up into its eleven parts: top shell, heating block, head housing, nozzle plate, thumb controls, handle shell, inner grip, steam tube, pump, body and water tank">
+      <div class="floor" id="floor"></div>
+    </div>
+
+    <div class="copy">
+      <section class="ch" data-in="-1" data-out="0.2">
+        <h1>Every part needs a reason to be there.</h1>
+        <p>I’m Kashika, an industrial designer in Mumbai. I take everyday objects apart and rebuild them around the people who use them.</p>
+        <div class="links"><a class="tlink" href="#work">See my work</a><a class="tlink" href="#about">About me</a></div>
+      </section>
+      <section class="ch" data-in="0.25" data-out="0.5">
+        <div class="k meta"><b>02</b> Steam, Redrawn · Handheld garment steamer</div>
+        <h2>Looks good in CAD. Now make it come apart.</h2>
+      </section>
+      <section class="ch" data-in="0.55" data-out="0.84">
+        <div class="k meta">Eleven parts, each with a job</div>
+        <h2>Fill it. Hold it. Steam it. No manual needed.</h2>
+        <p>I wanted a steamer whose form tells you how to fill it, hold it and use it.</p>
+      </section>
+      <section class="ch" data-in="0.86" data-out="2">
+        <div class="k meta"><b>02</b> of 4 projects</div>
+        <h2>Steam, Redrawn.</h2>
+        <p>Follow it from brief to form, CAD, colour and material, and a working prototype.</p>
+        <div class="links"><a class="tlink" href="#steamer">Read the project</a><a class="tlink" href="#work">All my work</a></div>
+      </section>
+    </div>
+
+    <p class="cue meta" id="cue">Scroll to open it up</p>
+    <div class="rail meta" aria-hidden="true">
+      <div class="steps" id="steps"><span>Closed</span><span>Opening</span><span>Every part</span></div>
+      <s id="bar"></s>
+    </div>
+  </main>
+</div>
+
+<section class="after meta">The next section continues here.</section>
+
+<div class="review">Variation 4 of 5 · Exploded<a href="v3-interactive.html">Prev</a><a href="v5-story.html">Next</a></div>
+
+<script>
+{
+  // box  = where the part sits in the exploded render (% of 1044 × 1672)
+  // dx/dy = render-pixel offset that moves it back into the closed steamer
+  // z    = depth plane when open (px toward the viewer; negative = further away)
+  // layer = stacking when closed: inner parts sit under the shells that hide them
+  const PARTS = [
+    { id: 'pump',    box: [59.387, 57.117, 12.548, 14.593], layer: 1,  dx: -235, dy: -250, z: -260, r: 14,  tag: ['Pump', '', 'r', 90, 45, 40] },
+    { id: 'tube',    box: [52.299, 32.297, 20.69, 16.268],  layer: 2,  dx: -205, dy: 40,  z: -180, r: -10, tag: ['Steam tube', '', 'l', 3, 12, 36] },
+    { id: 'heater',  box: [16.954, 11.304, 38.41, 14.175],  layer: 3,  dx: 10,   dy: 170,  z: 120,  r: -5,  tag: ['Heating block', '', 'r', 92, 62, 50] },
+    { id: 'grip',    box: [56.034, 29.187, 22.893, 29.785], layer: 4,  dx: -95,  dy: -45,  z: -120, r: 5 },
+    { id: 'tank',    box: [28.448, 78.469, 28.927, 21.531], layer: 5,  dx: 0,    dy: -105, z: 60,  r: 4,   tag: ['Water tank', 'Frosted, so you can see the level', 'r', 92, 45, 40] },
+    { id: 'body',    box: [29.215, 35.167, 28.065, 43.301], layer: 6,  dx: 0,    dy: -15,  z: -40,  r: -2,  tag: ['Body', 'Grainy black ABS', 'l', 8, 55, 46] },
+    { id: 'housing', box: [10.345, 19.737, 56.226, 16.986], layer: 7,  dx: 0,    dy: 0,    z: 40,   r: -2 },
+    { id: 'plate',   box: [0, 22.967, 27.395, 16.986],      layer: 8,  dx: 108,  dy: -45,  z: 320,  r: -12, tag: ['Nozzle plate', '', 'l', 6, 30, 22] },
+    { id: 'trigger', box: [66.571, 21.053, 13.027, 13.098], layer: 9,  dx: -165, dy: 110,   z: 260,  r: 16,  tag: ['Thumb controls', 'Right under your thumb', 'r', 70, 18, 110] },
+    { id: 'frame',   box: [68.582, 11.423, 31.418, 37.261], layer: 10, dx: -260, dy: 135,  z: 200,  r: 8,   tag: ['Handle shell', '', 'r', 62, 78, 40] },
+    { id: 'lid',     box: [10.153, 0, 50.67, 11.005],       layer: 11, dx: 0,    dy: 262,  z: 240,  r: -6,  tag: ['Top shell', '', 'l', 12, 40, 40] },
+  ];
+
+  const model = document.getElementById('model');
+  const floor = document.getElementById('floor');
+  const els = PARTS.map(p => {
+    const d = document.createElement('div');
+    d.className = 'part';
+    d.style.cssText = `left:${p.box[0]}%;top:${p.box[1]}%;width:${p.box[2]}%;height:${p.box[3]}%;z-index:${p.layer}`;
+    let tag = '';
+    if (p.tag) {
+      const [t, s, side, x, y, w] = p.tag;
+      tag = `<div class="tag ${side}" data-id="${p.id}" style="left:${x}%;top:${y}%;--w:${w}px"><i></i><span>${t}${s ? `<em>${s}</em>` : ''}</span></div>`;
+    }
+    d.innerHTML = `<img src="assets/parts/${p.id}.png" alt="" draggable="false">${tag}`;
+    model.appendChild(d);
+    return { p, el: d, tag: d.querySelector('.tag') };
+  });
+
+  const track = document.getElementById('track');
+  const bigtype = document.getElementById('bigtype');
+  const chapters = [...document.querySelectorAll('.ch')];
+  const bar = document.getElementById('bar');
+  const steps = [...document.querySelectorAll('#steps span')];
+  const cue = document.getElementById('cue');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const narrow = matchMedia('(max-width: 900px)');
+
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const seg = (v, a, b) => clamp((v - a) / (b - a));
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  let target = 0, cur = 0;
+
+  function measure() {
+    if (reduce.matches) { target = 1; return; }
+    const fix = location.hash.match(/^#p(\d+)$/); if (fix) { target = +fix[1] / 100; return; }
+    const r = track.getBoundingClientRect();
+    target = clamp(-r.top / (r.height - innerHeight));
+  }
+
+  function render(p) {
+    const H = model.clientHeight, k = H / 1672;          // render px -> screen px
+    const open = ease(seg(p, 0.1, 0.48));                // closed -> parts where the render has them
+    const deep = ease(seg(p, 0.3, 0.75));                // parts spread onto their depth planes
+    const turn = ease(seg(p, 0.12, 1));                  // camera turns: near parts pass far ones
+    const drift = ease(seg(p, 0.6, 1));                  // keeps floating apart at the end
+    const small = narrow.matches;
+
+    // the whole object: rises in closed, then the camera orbits it
+    const ry = lerp(-14, 20, turn), rx = lerp(6, -5, turn);
+    const sc = lerp(0.86, 1, ease(seg(p, 0, 0.3))) * lerp(1, small ? 0.82 : 0.8, drift);
+    const my = lerp(6, 0, ease(seg(p, 0, 0.3)));
+    model.style.transform = `translate(-50%, ${-50 + my}%) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${lerp(-3, 0, open)}deg) scale(${sc})`;
+
+    for (const { p: q, el, tag } of els) {
+      // closed offset shrinks to zero as the steamer opens
+      let x = q.dx * k * (1 - open), y = q.dy * k * (1 - open);
+      // past the render: keep spreading out from the centre
+      const cx = (q.box[0] + q.box[2] / 2 - 50) / 100, cy = (q.box[1] + q.box[3] / 2 - 45) / 100;
+      x += cx * H * 0.35 * drift;
+      y += cy * H * (cy > 0 ? 0.12 : 0.3) * drift;
+      const z = q.z * (small ? 0.6 : 1) * deep;
+      const rot = q.r * (deep * 0.5 + drift * 0.7);
+      el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotate(${rot.toFixed(2)}deg)`;
+      // far parts lose a little contrast, like aerial depth
+      el.style.filter = q.z < 0 ? `brightness(${(1 + (-q.z / 260) * 0.12 * deep).toFixed(3)}) contrast(${(1 - (-q.z / 260) * 0.15 * deep).toFixed(3)})` : '';
+      if (tag) { tag.style.rotate = `${(-rot).toFixed(2)}deg`; }
+    }
+    floor.style.opacity = (1 - open).toFixed(3);
+
+    // labels arrive one by one once there is room
+    els.filter(e => e.tag).forEach((e, i) => e.tag.classList.toggle('on', p > 0.58 + i * 0.022 && p < 0.97));
+
+    bigtype.style.transform = `translate(${lerp(6, -58, p)}vw, -50%)`;
+
+    chapters.forEach(c => {
+      const a = +c.dataset.in, b = +c.dataset.out;
+      const inT = a < 0 ? 1 : seg(p, a, a + 0.06), outT = seg(p, b - 0.06, b);
+      const o = Math.min(inT, 1 - outT);
+      const ty = lerp(70, 0, ease(inT)) + lerp(0, -90, ease(outT));
+      c.style.opacity = o.toFixed(3);
+      c.style.transform = small ? `translateY(${ty.toFixed(1)}px)` : `translateY(calc(-50% + ${ty.toFixed(1)}px))`;
+      c.classList.toggle('live', o > 0.5);
+    });
+
+    bar.style.setProperty('--p', p);
+    const st = p < 0.1 ? 0 : p < 0.58 ? 1 : 2;
+    steps.forEach((s, i) => s.classList.toggle('on', i === st));
+    cue.style.opacity = p < 0.04 ? 1 : 0;
+  }
+
+  // eased follow so the motion glides instead of stepping with the wheel
+  let running = false;
+  function frame() {
+    cur += (target - cur) * (reduce.matches ? 1 : 0.1);
+    if (Math.abs(target - cur) < 0.0004) cur = target;
+    render(cur);
+    if (cur !== target) requestAnimationFrame(frame); else running = false;
+  }
+  const kick = () => { measure(); if (!running) { running = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', kick);
+  addEventListener('hashchange', kick);
+  measure(); cur = target; render(cur);
+}
+</script>
+</body>
+</html>

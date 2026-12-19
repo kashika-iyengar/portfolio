@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kashika Iyengar — Industrial designer, Mumbai</title>
+<meta name="claude:search" content="Draft landing page for an industrial designer portfolio. A flat-drawn truck drives in carrying four stacked shipping containers, one per project; clicking a container drops its side wall to reveal the project. Below, nine numbered sheets: an object matrix of cut-out parts, then four project spreads (teardown on kraft, steamer on a black placard with a scroll-driven exploded view, nail cutter blueprint with a render-to-blueprint scan, pooja kit poster in marigold), numbers, archive, about and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { overflow-x: clip; }
+  .nav { position: fixed; inset: 0 0 auto 0; background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(8px); }
+  .wrap { padding-inline: var(--m); }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); }
+  section { position: relative; }
+  .sec { padding-block: clamp(96px, 14vh, 168px); border-top: 1px solid var(--rule); }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: clamp(40px, 7vh, 80px); }
+  h2.big { font: 500 clamp(36px, 4.6vw, 72px)/0.96 var(--head); letter-spacing: -0.04em; margin: 0; }
+  h3 { font: 500 clamp(26px, 2.6vw, 40px)/1 var(--head); letter-spacing: -0.03em; margin: 0 0 14px; }
+
+  /* =========================================================
+     01  HERO — the truck. Each container holds one project.
+     ========================================================= */
+  .hero { min-height: 100svh; padding-top: 96px; display: grid; grid-template-rows: auto 1fr; }
+  .hero-top { align-items: end; }
+  .hero h1 { grid-column: 1 / 8; font: 500 clamp(40px, 5vw, 84px)/0.94 var(--head); letter-spacing: -0.045em; margin: 0 0 20px; }
+  .hero .intro { grid-column: 1 / 6; margin: 0; max-width: 40ch; }
+  .info { grid-column: 1 / 6; margin-top: 18px; }
+  .info h3 { margin: 10px 0 8px; font-size: clamp(24px, 2vw, 32px); }
+  .info p { margin: 0 0 14px; font-size: 14px; }
+  .info .row { display: flex; gap: 22px; align-items: baseline; font-size: 14px; font-weight: 500; }
+  .info .row a { color: var(--cobalt); }
+  .info button { all: unset; cursor: pointer; color: var(--grey); font-size: 13px; }
+  .info button:hover { color: var(--ink); }
+  .info button:focus-visible { outline: 1.5px solid var(--cobalt); outline-offset: 3px; }
+
+  .road { position: relative; align-self: end; padding-bottom: 28px; }
+  .rig {
+    position: relative; width: min(1240px, 100%); aspect-ratio: 1200 / 460; margin: 36px 0 0 auto;
+    will-change: transform;
+  }
+  .rig > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .wheel { transform-box: fill-box; transform-origin: center; }
+  .ground { position: absolute; left: calc(-1 * var(--m)); right: calc(-1 * var(--m)); bottom: 28px; height: 1px; background: var(--ink); }
+  .road .hint { display: flex; justify-content: space-between; margin-top: 12px; }
+
+  .box {
+    all: unset; position: absolute; cursor: pointer; perspective: 900px;
+    transition: transform .45s var(--ease), opacity .3s;
+  }
+  .box:focus-visible { outline: 1.5px solid var(--cobalt); outline-offset: 4px; }
+  .box .inside { position: absolute; inset: 0; background: var(--ink); overflow: hidden; border: 1.5px solid var(--ink); }
+  .box .inside img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform .9s var(--ease); }
+  .box .wall {
+    position: absolute; inset: 0; transform-origin: 50% 100%;
+    background-color: var(--paper);
+    background-image: repeating-linear-gradient(90deg, rgba(32,32,32,.16) 0 1px, transparent 1px 13px);
+    border: 1.5px solid var(--ink);
+    display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto;
+    padding: 6% 22% 5% 4.5%;
+    transition: transform .75s var(--ease), background-color .25s;
+    backface-visibility: hidden;
+  }
+  /* corner castings + door end */
+  .box .wall::before, .box .wall::after { content: ""; position: absolute; top: -1.5px; bottom: -1.5px; width: 9px; background: linear-gradient(var(--ink) 0 9px, transparent 9px calc(100% - 9px), var(--ink) 0); }
+  .box .wall::before { left: -1.5px; }
+  .box .wall::after { right: -1.5px; }
+  .box .door { position: absolute; right: 9px; top: 0; bottom: 0; width: 16%; border-left: 1.5px solid var(--ink);
+    background-image: repeating-linear-gradient(90deg, transparent 0 calc(50% - 1px), var(--ink) calc(50% - 1px) 50%, transparent 50% 100%); background-color: inherit; }
+  .box .door::before, .box .door::after { content: ""; position: absolute; top: 22%; bottom: 22%; width: 3px; border: 1px solid var(--ink); background: var(--paper); }
+  .box .door::before { left: 22%; } .box .door::after { right: 22%; }
+  .box .no { font: 600 clamp(18px, 3.4vw, 54px)/0.8 var(--head); letter-spacing: -0.04em; background: var(--paper); justify-self: start; padding-right: 6px; }
+  .box .name { grid-column: 1 / -1; align-self: end; font: 500 clamp(11px, 1.2vw, 17px)/1.1 var(--head); letter-spacing: -0.01em; background: var(--paper); justify-self: start; padding: 2px 6px 2px 0; }
+  .box .marks { font: 400 clamp(8px, .72vw, 10px)/1.3 var(--body); color: var(--grey); text-align: right; background: var(--paper); align-self: start; padding-left: 6px; }
+  /* the featured container wears the accent */
+  .box.cobalt .wall { background-color: var(--cobalt); background-image: repeating-linear-gradient(90deg, rgba(243,241,235,.28) 0 1px, transparent 1px 13px); color: var(--paper); }
+  .box.cobalt .no, .box.cobalt .name, .box.cobalt .marks { background: var(--cobalt); color: var(--paper); }
+  .box.cobalt .door::before, .box.cobalt .door::after { background: var(--cobalt); }
+
+  .box:hover:not(.open), .box:focus-visible:not(.open) { transform: translateY(-7%); }
+  .box.open { z-index: 5; }
+  .box.open .wall { transform: rotateX(-102deg); }
+  .box.open .inside img { transform: none; }
+  .rig.has-open .box:not(.open) { opacity: .45; }
+
+  /* =========================================================
+     02  FEATURED — the steamer opens up (scroll)
+     ========================================================= */
+  .track { height: 560vh; border-top: 1px solid var(--rule); }
+  .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; perspective: 1400px; perspective-origin: 62% 45%; }
+  .bigtype { position: absolute; left: 0; top: 50%; white-space: nowrap; pointer-events: none; font: 600 clamp(140px, 23vw, 380px)/0.8 var(--head); letter-spacing: -0.06em; color: rgba(32,32,32,.055); will-change: transform; }
+  .model { position: absolute; left: 62%; top: 51%; height: min(80svh, 840px); aspect-ratio: 1044 / 1672; transform-style: preserve-3d; will-change: transform; }
+  .part { position: absolute; transform-style: preserve-3d; will-change: transform, filter; }
+  .part img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+  .floor { position: absolute; left: 46%; top: 94%; width: 64%; height: 5%; translate: -50% -40%; border-radius: 50%; background: radial-gradient(closest-side, rgba(32,32,32,.22), rgba(32,32,32,0)); }
+  .tag { position: absolute; display: flex; align-items: center; white-space: nowrap; font: 400 11px/1.25 var(--body); pointer-events: none; opacity: 0; transition: opacity .45s var(--ease); }
+  .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cobalt); flex: none; order: 1; }
+  .tag i { display: block; height: 1px; background: var(--ink); width: var(--w, 56px); order: 2; transform: scaleX(0); transform-origin: left; transition: transform .55s var(--ease); }
+  .tag span { order: 3; padding-left: 8px; }
+  .tag span em { font-style: normal; color: var(--grey); display: block; }
+  .tag.l { flex-direction: row-reverse; translate: calc(-100% + 3.5px) -50%; transform-origin: calc(100% - 3.5px) 50%; }
+  .tag.l i { transform-origin: right; }
+  .tag.l span { padding: 0 8px 0 0; text-align: right; }
+  .tag.r { translate: -3.5px -50%; transform-origin: 3.5px 50%; }
+  .tag.on { opacity: 1; } .tag.on i { transform: none; }
+  .copy { position: absolute; left: var(--m); top: 0; bottom: 0; width: min(520px, 40vw); pointer-events: none; }
+  .ch { position: absolute; left: 0; right: 0; top: 50%; opacity: 0; will-change: transform, opacity; }
+  .ch.live { pointer-events: auto; }
+  .ch .k { margin-bottom: 18px; }
+  .ch h2 { font: 500 clamp(34px, 3.8vw, 62px)/0.95 var(--head); letter-spacing: -0.04em; margin: 0 0 22px; }
+  .ch p { margin: 0 0 22px; max-width: 34ch; }
+  .ch .links { display: flex; gap: 28px; font-weight: 500; }
+  .ch .links a:first-child { color: var(--cobalt); }
+  .rail { position: absolute; right: var(--m); bottom: 28px; display: grid; gap: 8px; justify-items: end; }
+  .rail s { display: block; width: 160px; height: 1px; background: var(--rule); position: relative; text-decoration: none; }
+  .rail s::after { content: ""; position: absolute; inset: 0; background: var(--ink); transform: scaleX(var(--p, 0)); transform-origin: left; }
+  .rail .steps { display: flex; gap: 14px; }
+  .rail .steps span.on { color: var(--ink); }
+
+  /* =========================================================
+     03  SELECTED WORK — one colour sheet per project, laid out like
+     the moodboard references: knolled parts, a black placard with
+     callouts, a cobalt blueprint, a Swiss poster.
+     Colours come from each project's own material.
+     ========================================================= */
+  :root {
+    --kraft: #DCCDB0;      /* paper of the teardown board */
+    --placard: #151515;    /* black specimen placard */
+    --blueprint: #2442B0;  /* deep cobalt sheet */
+    --ice: #A9C8DF;        /* steamer tank */
+    --clipo: #F2C230;      /* CLIPO grip */
+    --marigold: #F5C736;   /* pooja kit, main */
+    --maroon: #9C2823;     /* pooja kit, main */
+  }
+  #work { padding-bottom: 0; }
+  .sheet { margin-inline: calc(-1 * var(--m)); padding: clamp(28px, 4vw, 56px) var(--m) clamp(48px, 8vh, 88px); position: relative; }
+  .sheet + .sheet { margin-top: 0; }
+  .sheet .bar { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); font: 400 12px/1.4 var(--body); padding-bottom: 12px; border-bottom: 1px solid currentColor; margin-bottom: clamp(28px, 5vh, 56px); }
+  .sheet .bar > :nth-child(1) { grid-column: 1 / 3; font-weight: 500; }
+  .sheet .bar > :nth-child(2) { grid-column: 3 / 7; }
+  .sheet .bar > :nth-child(3) { grid-column: 7 / 10; }
+  .sheet .bar > :nth-child(4) { grid-column: 10 / 13; text-align: right; }
+  .sheet h3 { font: 500 clamp(44px, 6.4vw, 108px)/0.88 var(--head); letter-spacing: -0.055em; margin: 0 0 20px; }
+  .sheet .line { font: 500 clamp(20px, 1.9vw, 28px)/1.15 var(--head); letter-spacing: -0.02em; margin: 0 0 20px; max-width: 22ch; }
+  .sheet p { margin: 0 0 18px; max-width: 40ch; }
+  .sheet a.tlink { font-weight: 500; }
+  .spec { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0 24px; }
+  .spec td { padding: 8px 0; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); vertical-align: top; }
+  .spec td:first-child { width: 38%; opacity: .7; }
+  .spec b { font: 500 15px/1 var(--head); }
+
+  /* 01 · knolled teardown on kraft */
+  .s1 { background: var(--kraft); }
+  .s1 figure { grid-column: 1 / 7; margin: 0; }
+  .s1 figure img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; mix-blend-mode: multiply; }
+  .s1 .txt { grid-column: 8 / 13; display: flex; flex-direction: column; }
+  .s1 .txt h3 { color: var(--ink); }
+  .s1 .big { font: 500 clamp(40px, 4.6vw, 76px)/0.92 var(--head); letter-spacing: -0.05em; margin: 0 0 28px; }
+  .s1 .big em { font-style: normal; color: #1F5FB0; }
+  .s1 .end { margin-top: auto; }
+
+  /* 02 · black placard with callouts */
+  .s2 { background: var(--placard); color: var(--paper); }
+  .s2 .txt { grid-column: 1 / 5; align-self: end; }
+  .s2 .grid { align-items: end; }
+  .s2 .line { color: var(--ice); }
+  .s2 .plate { grid-column: 6 / 13; position: relative; margin: 0; }
+  .s2 .plate img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 45%; display: block; }
+  .s2 .spec td { border-color: rgba(243,241,235,.22); }
+  .co { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; font: 400 12px/1.3 var(--body); }
+  .co i { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--ice); box-shadow: 0 0 0 4px rgba(169,200,223,.25); }
+  .co s { position: absolute; top: 0; height: 1px; width: var(--len, 120px); background: var(--paper); }
+  .co span { position: absolute; top: -9px; width: max-content; max-width: 150px; background: var(--placard); padding: 2px 8px; }
+  .co span b { font-weight: 500; margin-right: 8px; color: var(--ice); }
+  .co.r s { left: 6px; } .co.r span { left: calc(var(--len, 120px) + 6px); }
+  .co.l s { right: 6px; } .co.l span { right: calc(var(--len, 120px) + 6px); }
+
+  /* 03 · cobalt blueprint */
+  .s3 { background: var(--blueprint); color: var(--paper); }
+  .bp { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); border: 1px solid rgba(243,241,235,.55); }
+  .bp > * { border: 1px solid rgba(243,241,235,.55); margin: -1px 0 0 -1px; padding: 18px; position: relative; }
+  .bp .lbl { font: 400 11px/1.3 var(--body); letter-spacing: .02em; margin-bottom: 12px; opacity: .8; }
+  .bp .ttl { grid-column: 1 / 5; }
+  .bp .ttl h3 { font-size: clamp(56px, 7vw, 120px); }
+  .bp .draw { margin: 0; }
+  .bp .draw img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(1) invert(1) contrast(1.6); mix-blend-mode: screen; }
+  .bp .parts { grid-column: 5 / 8; grid-row: span 2; }
+  .bp .hand { grid-column: 8 / 13; grid-row: span 2; }
+  .bp .hand img { aspect-ratio: 1.3 / 1; }
+  .bp .pts { grid-column: 1 / 5; }
+  .bp .pts ol { margin: 0; padding: 0; list-style: none; counter-reset: p; }
+  .bp .pts li { counter-increment: p; display: grid; grid-template-columns: 2em 1fr; padding: 7px 0; border-top: 1px solid rgba(243,241,235,.3); font-size: 13px; }
+  .bp .pts li::before { content: counter(p, decimal-leading-zero); opacity: .7; font-size: 11px; padding-top: 2px; }
+  .bp .ren { grid-column: 1 / 8; padding: 0; }
+  .bp .ren img { width: 100%; aspect-ratio: 2.4 / 1; object-fit: cover; object-position: 50% 72%; display: block; }
+  .bp .read { grid-column: 8 / 13; display: flex; flex-direction: column; justify-content: space-between; }
+  .bp .read .line { color: var(--clipo); }
+  .bp .scale { display: flex; gap: 0; margin-top: 18px; }
+  .bp .scale span { flex: 1; border-left: 1px solid rgba(243,241,235,.55); font-size: 10px; padding: 4px 0 0 4px; opacity: .75; }
+
+  /* 04 · Swiss poster in marigold */
+  .s4 { background: var(--marigold); color: var(--maroon); }
+  .s4 .poster { row-gap: 28px; }
+  .s4 h3 { grid-column: 1 / -1; font-size: clamp(64px, 11.5vw, 200px); line-height: .84; margin: 0; }
+  .s4 figure { grid-column: 5 / 13; margin: 0; }
+  .s4 figure img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .s4 .side { grid-column: 1 / 5; display: flex; flex-direction: column; justify-content: space-between; }
+  .s4 .line { color: var(--ink); }
+  .s4 .sw { display: flex; gap: 6px; margin-bottom: 20px; }
+  .s4 .sw i { width: 28px; height: 28px; }
+  .s4 .cols { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--g); border-top: 1px solid currentColor; padding-top: 12px; font-size: 13px; }
+  .s4 .cols b { display: block; font-weight: 500; margin-bottom: 4px; }
+  .s4 a.tlink { color: var(--maroon); }
+
+  /* =========================================================
+     04  PROCESS
+     ========================================================= */
+  .steps5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: var(--g); margin: 0; padding: 0; list-style: none; }
+  .steps5 li { border-top: 6px solid var(--c, var(--ink)); padding-top: 14px; }
+  .steps5 b { display: block; font: 500 clamp(20px, 1.8vw, 28px)/1 var(--head); letter-spacing: -0.02em; margin-bottom: 40px; }
+  .steps5 li:nth-child(2n) { margin-top: 48px; }
+  .steps5 p { margin: 0; font-size: 14px; max-width: 26ch; }
+
+  /* =========================================================
+     05  IN NUMBERS — black placard
+     ========================================================= */
+  #numbers { background: var(--placard); color: var(--paper); border-top: 0; }
+  #numbers .meta { color: rgba(243,241,235,.6); }
+  .nums { row-gap: clamp(48px, 8vh, 88px); }
+  .n { grid-column: span 4; border-top: 1px solid rgba(243,241,235,.3); padding-top: 14px; }
+  .n.wide { grid-column: span 8; }
+  .n strong { display: block; font: 500 clamp(64px, 9vw, 150px)/0.85 var(--head); letter-spacing: -0.06em; margin-bottom: 18px; font-variant-numeric: tabular-nums; }
+  .n strong small { font-size: .42em; color: rgba(243,241,235,.5); letter-spacing: -0.03em; }
+  .n p { margin: 0; max-width: 32ch; }
+  .n .meta { margin-top: 10px; display: flex; align-items: center; gap: 8px; }
+  .n .meta i { width: 10px; height: 10px; background: var(--c); display: inline-block; }
+
+  /* =========================================================
+     06  ARCHIVE
+     ========================================================= */
+  .arch { row-gap: 32px; margin: 0; padding: 0; list-style: none; }
+  .arch li { grid-column: span 4; }
+  .arch li:nth-child(2) { margin-top: 72px; }
+  .ph { aspect-ratio: 4 / 3; background: var(--ph); display: grid; place-items: end start; padding: 10px; margin-bottom: 10px; }
+  .arch-open { all: unset; display: block; width: 100%; cursor: pointer; }
+  .arch-open img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 12px; background: var(--ph); transition: transform .5s var(--ease, ease), filter .5s; }
+  .arch-open { overflow: hidden; }
+  .arch-open:hover img { transform: scale(1.025); }
+  .arch-open b { display: block; font: 500 clamp(22px, 2vw, 30px)/1.05 var(--head); letter-spacing: -0.02em; }
+  .arch-open .meta { display: block; margin-top: 6px; max-width: 34ch; }
+  .arch-open .open { display: inline-block; margin-top: 12px; font-size: 13px; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+  .arch-open:hover .open, .arch-open:focus-visible .open { color: var(--cobalt); }
+  .arch-open:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 4px; }
+
+  /* archive galleries */
+  html.gal-lock { overflow: hidden; }
+  .gal { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--paper); color: var(--ink); }
+  .gal::backdrop { background: rgba(20,20,20,.6); }
+  .gal[open] { animation: galIn .45s var(--ease, ease) both; }
+  @keyframes galIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  .gal-in { height: 100%; overflow: auto; padding: 28px var(--m) 96px; box-sizing: border-box; }
+  .gal .bar { position: sticky; top: -28px; z-index: 2; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); font: 400 12px/1.4 var(--body); padding: 28px 0 12px; margin-top: -28px; border-bottom: 1px solid currentColor; background: var(--gal-bg, var(--paper)); }
+  .gal .bar > :nth-child(1) { grid-column: 1 / 3; font-weight: 500; }
+  .gal .bar > :nth-child(2) { grid-column: 3 / 7; }
+  .gal .bar > :nth-child(3) { grid-column: 7 / 10; }
+  .gal .bar > :nth-child(4) { grid-column: 10 / 13; }
+  .gal-x { all: unset; cursor: pointer; justify-self: end; font-size: 13px; font-weight: 500; border-bottom: 1px solid currentColor; }
+  .gal-x:hover { opacity: .65; }
+  .gal-x:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .gal-t { font: 500 clamp(56px, 9vw, 150px)/.9 var(--head); letter-spacing: -0.05em; margin: 56px 0 20px; }
+  .gal-lead { max-width: 52ch; font-size: 17px; margin: 0 0 56px; }
+  .gal-h { font: 500 clamp(22px, 2vw, 30px)/1 var(--head); letter-spacing: -0.02em; margin: 64px 0 18px; padding-top: 14px; border-top: 1px solid currentColor; }
+  .gal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px var(--g); align-items: start; }
+  .gal-grid figure { margin: 0; }
+  .gal-grid img { display: block; width: 100%; height: auto; }
+  .gal-grid figcaption { margin-top: 8px; }
+  .gal.t-dark { --gal-bg: #151515; background: #151515; color: #F3F1EB; }
+  .gal.t-dark .meta { color: rgba(243,241,235,.6); }
+  .gal.t-kraft-g { --gal-bg: #DCCDB0; background: #DCCDB0; }
+  .gal.t-kraft-g .meta { color: rgba(32,32,32,.62); }
+  @media (prefers-reduced-motion: reduce) { .gal[open] { animation: none; } .arch-open img { transition: none; } }
+
+  /* =========================================================
+     07  ABOUT — kraft poster
+     ========================================================= */
+  #about { background: var(--kraft); border-top: 0; }
+  .about-big { font: 500 clamp(72px, 13vw, 220px)/0.82 var(--head); letter-spacing: -0.065em; margin: 0 0 clamp(40px, 7vh, 72px); }
+  .about .portrait { grid-column: 1 / 5; aspect-ratio: 4 / 5; width: 100%; height: auto; object-fit: cover; background: rgba(32,32,32,.08); }
+  .about .say { grid-column: 6 / 13; }
+  .about .say p.lead { font: 500 clamp(26px, 2.8vw, 44px)/1.1 var(--head); letter-spacing: -0.03em; margin: 0 0 clamp(48px, 8vh, 96px); }
+  .lists { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); column-gap: var(--g); }
+  .lists h4 { font: 400 12px/1.4 var(--body); color: rgba(32,32,32,.65); margin: 0 0 12px; padding-top: 10px; border-top: 1px solid var(--ink); }
+  .lists ul { margin: 0; padding: 0; list-style: none; font-size: 14px; }
+  .lists li { margin-bottom: 10px; }
+  .lists li span { display: block; color: rgba(32,32,32,.6); font-size: 12px; }
+
+  /* =========================================================
+     08  CONTACT — cobalt
+     ========================================================= */
+  #contact { background: var(--cobalt); color: var(--paper); border-top: 0; }
+  #contact .meta { color: rgba(243,241,235,.72); }
+  .contact h2 { font: 500 clamp(56px, 10vw, 168px)/0.86 var(--head); letter-spacing: -0.06em; margin: 0 0 48px; grid-column: 1 / -1; }
+  .contact .lines { grid-column: 1 / 7; display: grid; gap: 0; border-top: 1px solid var(--paper); }
+  .contact .lines div { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid rgba(243,241,235,.3); }
+  .contact .lines .mail { color: var(--paper); text-decoration: none; border-bottom: 1px solid rgba(243,241,235,.5); overflow-wrap: anywhere; text-align: right; }
+  .contact .lines .mail:hover, .contact .lines .mail:focus-visible { border-bottom-color: var(--paper); }
+  .contact .note { grid-column: 9 / 13; align-self: end; }
+  footer { display: flex; justify-content: space-between; padding: 28px var(--m); border-top: 1px solid var(--rule); }
+  footer a { text-decoration: none; }
+
+
+  /* =========================================================
+     02b  OBJECT MATRIX — cut-out objects on a crosshair grid
+     ========================================================= */
+  #matrix { --cols: 12; --rows: 6; }
+  .mx-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px; margin-bottom: 28px; }
+  .mx-head::before, .mx-head::after { content: ""; height: 2px; background: var(--ink); }
+  .mx-head h2 { font: 500 clamp(15px, 1.2vw, 18px)/1 var(--head); letter-spacing: .12em; text-transform: uppercase; margin: 0; }
+  .mx-intro { align-items: end; row-gap: 20px; margin-bottom: clamp(28px, 5vh, 48px); }
+  .mx-intro p { grid-column: 1 / 6; margin: 0; max-width: 46ch; }
+  .mx-intro .tap { display: none; }
+  @media (hover: none) { .mx-intro .hov { display: none; } .mx-intro .tap { display: inline; } }
+  .mx-filter { grid-column: 7 / 13; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 22px; }
+  .mx-filter button { all: unset; cursor: pointer; font: 400 14px/1.4 var(--body); position: relative; padding-bottom: 3px; color: var(--grey); transition: color .2s var(--ease); }
+  .mx-filter button span { font-size: 11px; margin-left: 5px; vertical-align: 2px; }
+  .mx-filter button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+  .mx-filter button:hover, .mx-filter button[aria-pressed="true"] { color: var(--ink); }
+  .mx-filter button[aria-pressed="true"]::after, .mx-filter button:focus-visible::after { transform: scaleX(1); }
+  .mx-filter button:focus-visible { outline: 1.5px solid var(--cobalt); outline-offset: 3px; }
+
+  .matrix { position: relative; container-type: inline-size; aspect-ratio: 12 / 6.2; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); cursor: crosshair; touch-action: pan-y; }
+  .mx-grid, .mx-objs { position: absolute; inset: 0; }
+  .mx-grid { --cell: calc(100cqw / var(--cols));
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 44v12M44 50h12' stroke='%23202020' stroke-width='1' vector-effect='non-scaling-stroke' fill='none'/%3E%3C/svg%3E"),
+      linear-gradient(90deg, rgba(32,32,32,.22) 1px, transparent 1px),
+      linear-gradient(rgba(32,32,32,.4) 1px, transparent 1px);
+    background-size: var(--cell) var(--cell), var(--cell) 100%, 100% var(--cell);
+    background-position: 0 calc(var(--cell) * -.4), calc(var(--cell) / 2) 0, 0 calc(var(--cell) * .6);
+    background-repeat: repeat, repeat-x, repeat-y; }
+  .obj { --cell: calc(100cqw / var(--cols)); --dx: 0px; --dy: 0px; --tw: 0deg;
+    position: absolute; left: calc((var(--c) + .5) * var(--cell)); top: calc(var(--r) * var(--cell) + var(--cell) * .6);
+    width: calc(var(--cell) * .86 * var(--s)); height: calc(var(--cell) * .9 * var(--s));
+    transform: translate(-50%, -62%) translate(var(--dx), var(--dy)) rotate(calc(var(--rot) + var(--tw)));
+    display: grid; place-items: center; text-decoration: none; color: var(--ink);
+    transition: opacity .35s var(--ease), filter .35s var(--ease); z-index: 1; }
+  .obj img { width: 100%; height: 100%; object-fit: contain; transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); filter: drop-shadow(0 6px 6px rgba(32,32,32,.12)); }
+  .obj:hover, .obj:focus-visible { z-index: 5; }
+  .obj:hover img, .obj:focus-visible img { transform: scale(1.22) rotate(-3deg); }
+  .obj:focus-visible { outline: none; }
+  .obj:focus-visible img { outline: 1.5px solid var(--cobalt); outline-offset: 6px; }
+  .obj .cap { position: absolute; left: 50%; top: calc(100% + 10px); transform: translateX(-50%); width: max-content; max-width: 200px;
+    background: var(--ink); color: var(--paper); font: 400 11px/1.35 var(--body); padding: 6px 8px 7px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .obj .cap b { font-weight: 500; color: #9EB2F5; margin-right: 6px; }
+  .obj .cap i { display: block; font-style: normal; opacity: .65; }
+  .obj:hover .cap, .obj:focus-visible .cap { opacity: 1; }
+  .matrix:has(.obj:hover) .obj:not(:hover) { opacity: .32; filter: grayscale(1); }
+  .matrix:not([data-f="all"]) .obj { opacity: .1; filter: grayscale(1); pointer-events: none; }
+  .matrix[data-f="01"] .obj[data-p="01"], .matrix[data-f="02"] .obj[data-p="02"],
+  .matrix[data-f="03"] .obj[data-p="03"], .matrix[data-f="04"] .obj[data-p="04"] { opacity: 1; filter: none; pointer-events: auto; }
+  .mx-x, .mx-y { position: absolute; background: var(--cobalt); pointer-events: none; opacity: 0; transition: opacity .25s; z-index: 0; }
+  .mx-x { left: 0; right: 0; height: 1px; top: 0; }
+  .mx-y { top: 0; bottom: 0; width: 1px; left: 0; }
+  .mx-read { position: absolute; left: 0; top: 0; color: var(--cobalt); pointer-events: none; opacity: 0; transition: opacity .25s; white-space: nowrap; z-index: 6; }
+  .matrix.live .mx-x, .matrix.live .mx-y, .matrix.live .mx-read { opacity: 1; }
+
+
+  @media (max-width: 900px) {
+    #matrix { --cols: 6; --rows: 11; }
+    .matrix { aspect-ratio: 6 / 11.2; }
+    .obj { left: calc((var(--mc) + .5) * var(--cell)); top: calc(var(--mr) * var(--cell) + var(--cell) * .6); }
+    .mx-intro p, .mx-filter { grid-column: 1 / -1; justify-content: flex-start; }
+  }
+
+
+  /* =========================================================
+     ONE SYSTEM — every section after the truck is a numbered sheet:
+     spec bar on top, crop marks in the corners, Fig. captions.
+     ========================================================= */
+  .sheet { margin-inline: 0 !important; padding: clamp(36px, 5vw, 64px) var(--m) clamp(72px, 11vh, 120px); }
+  .sheet::before { content: ""; position: absolute; inset: 12px; pointer-events: none; background: currentColor; opacity: .5;
+    --mk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13'%3E%3Cpath d='M6.5 0v13M0 6.5h13' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E");
+    -webkit-mask: var(--mk) 0 0 / 13px 13px no-repeat, var(--mk) 100% 0 / 13px 13px no-repeat, var(--mk) 0 100% / 13px 13px no-repeat, var(--mk) 100% 100% / 13px 13px no-repeat;
+            mask: var(--mk) 0 0 / 13px 13px no-repeat, var(--mk) 100% 0 / 13px 13px no-repeat, var(--mk) 0 100% / 13px 13px no-repeat, var(--mk) 100% 100% / 13px 13px no-repeat; }
+  .sheet > * { position: relative; }
+  .sheet .bar > :nth-child(4) { font-variant-numeric: tabular-nums; }
+  .sheet h2.big { font: 500 clamp(44px, 6.4vw, 108px)/0.88 var(--head); letter-spacing: -0.055em; margin: 0 0 clamp(36px, 6vh, 64px); }
+  .sp { background: var(--paper); }
+  .sheet figcaption.lbl, .sheet .lbl { font: 400 11px/1.35 var(--body); letter-spacing: .01em; opacity: .75; }
+  .sheet figure > figcaption { margin-top: 10px; }
+  #matrix, #archive, #numbers, #about, #contact { border-top: 0; }
+  #matrix .mx-head { margin-top: 8px; }
+  .steps5 .lbl { display: block; margin-bottom: 10px; opacity: .6; font-size: 11px; }
+
+  /* 01 · the teardown now sits straight on the kraft */
+  .s1 figure img { aspect-ratio: auto; object-fit: contain; mix-blend-mode: normal; filter: drop-shadow(0 10px 14px rgba(60,40,10,.18)); }
+  .s1 { --loupe-bg: var(--kraft); }
+  .s2 { --loupe-bg: var(--placard); }
+  .s4 { --loupe-bg: var(--marigold); }
+
+  /* the one cursor effect on the spreads: a loupe */
+  [data-loupe] { position: relative; }
+  [data-loupe].zoom { cursor: none; }
+  .loupe { position: absolute; width: 180px; height: 180px; border: 1px solid currentColor; background-color: var(--loupe-bg, var(--paper)); background-repeat: no-repeat;
+    pointer-events: none; opacity: 0; transform: scale(.85); transition: opacity .2s, transform .25s var(--ease); z-index: 6; box-shadow: 0 14px 34px rgba(0,0,0,.28); }
+  [data-loupe].zoom .loupe { opacity: 1; transform: none; }
+  .loupe::before, .loupe::after { content: ""; position: absolute; background: currentColor; opacity: .6; }
+  .loupe::before { left: 50%; top: 43%; bottom: 43%; width: 1px; }
+  .loupe::after { top: 50%; left: 43%; right: 43%; height: 1px; }
+  .loupe span { position: absolute; left: -1px; bottom: -19px; font: 400 11px/1 var(--body); background: currentColor; padding: 3px 5px; }
+  .loupe span i { font-style: normal; color: var(--loupe-bg, var(--paper)); }
+
+  /* 04 · the scan: render on one side of the line, blueprint on the other */
+  .scan { position: relative; overflow: hidden; padding: 0 !important; cursor: ew-resize; touch-action: pan-y; user-select: none; }
+  .bp .scan img { width: 100%; aspect-ratio: 1800 / 816; object-fit: cover; display: block; }
+  .bp .scan .sc-photo { filter: none; mix-blend-mode: normal; }
+  .scan .sc-blue { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+  .bp .scan .sc-blue img { height: 100%; }
+  .sc-co { position: absolute; font: 400 11px/1 var(--body); color: var(--paper); border-bottom: 1px solid currentColor; padding-bottom: 4px; white-space: nowrap; }
+  .sc-line { position: absolute; top: 0; bottom: 0; left: var(--x); width: 1px; background: var(--paper); box-shadow: 0 0 0 1px rgba(36,66,176,.35), 0 0 18px rgba(169,200,223,.9); pointer-events: none; }
+  .sc-line b { position: absolute; top: 50%; left: 0; translate: -50% -50%; width: 38px; height: 38px; display: grid; place-items: center; background: var(--paper); color: var(--blueprint); font: 500 14px/1 var(--head); border-radius: 50%; }
+  .sc-tag { position: absolute; left: 12px; right: 12px; top: 10px; display: flex; justify-content: space-between; font: 400 11px/1 var(--body); color: var(--paper); pointer-events: none; }
+  .sc-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: ew-resize; }
+  .scan:has(.sc-range:focus-visible) { outline: 1.5px solid var(--clipo); outline-offset: 3px; }
+  .hint-tap { display: none; }
+  @media (max-width: 900px), (hover: none) and (pointer: coarse) {
+    .hero { min-height: 0; padding-top: 84px; display: flex; flex-direction: column; }
+    .hero-top { display: contents; }
+    .hero-top > div:first-child { order: 1; }
+    .hero h1 { font-size: 38px; margin-bottom: 14px; }
+    .road { order: 2; align-self: stretch; margin: 18px calc(-1 * var(--m)) 0; padding: 0 10px 14px; }
+    .road .rig { width: 100%; margin: 0; }
+    .road .ground { left: 0; right: 0; bottom: 14px; }
+    .road .hint { display: none; }
+    .stage .bar { display: none; }
+    .hero .info { order: 3; align-self: stretch; margin-top: 18px; min-height: 150px; }
+  }
+  @media (hover: none) { .hint-hov { display: none; } .hint-tap { display: block; } }
+
+  /* exploded view gets the same bar as the sheets */
+  .stage .bar { position: absolute; left: var(--m); right: var(--m); top: 76px; z-index: 3; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); font: 400 12px/1.4 var(--body); padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
+  .stage .bar > :nth-child(1) { grid-column: 1 / 3; font-weight: 500; }
+  .stage .bar > :nth-child(2) { grid-column: 3 / 7; }
+  .stage .bar > :nth-child(3) { grid-column: 7 / 10; }
+  .stage .bar > :nth-child(4) { grid-column: 10 / 13; text-align: right; }
+  @media (max-width: 900px) {
+    .stage .bar { grid-template-columns: 1fr 1fr; }
+    .stage .bar > * { grid-column: auto !important; text-align: left !important; }
+    .stage .bar > :nth-child(n+3) { display: none; }
+    .sc-co { display: none; }
+  }
+
+  @media (max-width: 900px) {
+    .hero h1, .hero .intro, .info { grid-column: 1 / -1; }
+    .info { margin-top: 28px; min-height: 0; }
+    .rig { margin-top: 20px; }
+    .box .marks { display: none; }
+    .track { height: 460vh; }
+    .stage { perspective-origin: 50% 60%; }
+    .model { left: 50%; top: 64%; height: min(62svh, 560px); }
+    .copy { width: auto; right: var(--m); }
+    .ch { top: 84px !important; }
+    .ch h2 { font-size: clamp(28px, 8vw, 40px); margin-bottom: 12px; }
+    .ch p { font-size: 14px; margin-bottom: 12px; }
+    .tag[data-id=plate], .tag[data-id=heater], .tag[data-id=trigger] { display: none; }
+    .tag span em { display: none; } .tag { font-size: 10px; }
+    .rail { display: none; }
+    .sheet .bar { grid-template-columns: 1fr 1fr; row-gap: 4px; }
+    .sheet .bar > * { grid-column: auto !important; text-align: left !important; }
+    .sheet .grid > *, .s4 .poster > * { grid-column: 1 / -1 !important; }
+    .s1 figure img { aspect-ratio: 4 / 3; }
+    .s1 .txt { margin-top: 28px; }
+    .s2 .txt { order: 2; margin-top: 28px; }
+    .co span { display: none; }
+    .co.r s, .co.l s { width: 24px; }
+    .bp { grid-template-columns: 1fr; }
+    .bp > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
+    .bp .draw img { max-height: 340px; }
+    .s4 .cols { grid-template-columns: 1fr 1fr; row-gap: 16px; }
+    .steps5 { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+    .steps5 li:nth-child(2n) { margin-top: 0; }
+    .n, .n.wide { grid-column: 1 / -1; }
+    .arch li { grid-column: 1 / -1; } .arch li:nth-child(2) { margin-top: 0; } .gal-grid { grid-template-columns: 1fr; } .gal .bar { grid-template-columns: 1fr auto; } .gal .bar > * { grid-column: auto !important; } .gal .bar > :nth-child(2), .gal .bar > :nth-child(3) { display: none; }
+    .about .portrait, .about .say, .contact .lines, .contact .note { grid-column: 1 / -1; }
+    .about .portrait { max-width: 320px; margin-bottom: 36px; }
+    .lists { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+    .contact .note { margin-top: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .track { height: auto; }
+    .stage { position: relative; height: max(760px, 100svh); }
+  }
+    .about .tools li { display: flex; align-items: center; gap: 10px; }
+    .about .tools .lg { width: 16px; height: 16px; flex: none; fill: currentColor; }
+    .about .tools .mono { display: inline-grid; place-items: center; background: var(--ink); color: #DCCDB0; border-radius: 2px; font: 700 8px/1 var(--body); letter-spacing: -.02em; }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#top">Kashika Iyengar<span>Industrial designer, Mumbai</span></a>
+  <ul>
+    <li><a href="#matrix">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- 01 HERO ------------------------------------------------------------ -->
+<header class="hero wrap" id="top">
+  <div class="grid hero-top">
+    <div style="grid-column: 1 / 8">
+      <h1>Four projects on board. Open a container.</h1>
+      <p class="intro">I’m Kashika, an industrial designer in Mumbai. I watch how people use everyday objects and design around what gets in their way.</p>
+    </div>
+    <div class="info" id="info" aria-live="polite"></div>
+  </div>
+
+  <div class="road">
+    <div class="rig" id="rig">
+      <svg viewBox="0 0 1200 460" aria-hidden="true">
+        <!-- trailer deck and chassis -->
+        <rect x="24" y="352" width="850" height="16" fill="#202020"/>
+        <rect x="70" y="368" width="780" height="10" fill="none" stroke="#202020" stroke-width="1.5"/>
+        <path d="M80 368 v12 M260 368 v12 M440 368 v12 M620 368 v12 M800 368 v12" stroke="#202020" stroke-width="1.5"/>
+        <!-- coupling to cab -->
+        <rect x="874" y="360" width="40" height="10" fill="#202020"/>
+        <!-- cab -->
+        <path d="M884 386 V176 H1066 L1146 246 H1168 V386 Z" fill="#202020"/>
+        <path d="M1004 192 H1062 L1124 246 H1004 Z" fill="#F3F1EB"/>
+        <path d="M994 196 V376" stroke="#F3F1EB" stroke-width="1.5"/>
+        <path d="M1150 268 H1168 M1150 282 H1168 M1150 296 H1168 M1150 310 H1168" stroke="#F3F1EB" stroke-width="1.5"/>
+        <rect x="1160" y="330" width="22" height="10" fill="#3155D9"/>
+        <rect x="1150" y="362" width="34" height="24" fill="#202020"/>
+        <rect x="896" y="96" width="10" height="84" fill="#202020"/>
+        <rect x="960" y="250" width="24" height="5" fill="#F3F1EB"/>
+        <path d="M946 378 a42 42 0 0 1 128 0" fill="none" stroke="#F3F1EB" stroke-width="1.5"/>
+        <!-- wheels -->
+        <g class="wheel"><circle cx="140" cy="404" r="32" fill="#202020"/><circle cx="140" cy="404" r="14" fill="#F3F1EB"/><path d="M140 390 V418 M126 404 H154" stroke="#202020" stroke-width="3"/></g>
+        <g class="wheel"><circle cx="212" cy="404" r="32" fill="#202020"/><circle cx="212" cy="404" r="14" fill="#F3F1EB"/><path d="M212 390 V418 M198 404 H226" stroke="#202020" stroke-width="3"/></g>
+        <g class="wheel"><circle cx="1010" cy="404" r="32" fill="#202020"/><circle cx="1010" cy="404" r="14" fill="#F3F1EB"/><path d="M1010 390 V418 M996 404 H1024" stroke="#202020" stroke-width="3"/></g>
+        <g class="wheel"><circle cx="1110" cy="404" r="32" fill="#202020"/><circle cx="1110" cy="404" r="14" fill="#F3F1EB"/><path d="M1110 390 V418 M1096 404 H1124" stroke="#202020" stroke-width="3"/></g>
+      </svg>
+      <!-- containers are added by script -->
+    </div>
+    <div class="ground"></div>
+    <div class="hint meta"><span><span class="hint-hov">Click a container to open it. Press Esc to close.</span><span class="hint-tap">Tap a container to open it.</span></span><span>Scroll for every object on one grid</span></div>
+  </div>
+</header>
+
+<!-- SHEET 01 · OBJECT MATRIX — objects are the <a class="obj"> lines; each has an image, a label and the project it links to -->
+<section class="sheet sp" id="matrix" aria-labelledby="mx-h">
+  <div class="bar"><span>Index</span><span>Object matrix</span><span>31 objects from 4 projects</span><span>Sheet 01 / 09</span></div>
+  <div class="mx-head">
+    <h2 id="mx-h">Object matrix</h2>
+  </div>
+  <div class="grid mx-intro">
+    <p>Everything I’ve taken apart, modelled or drawn, on one grid. <span class="hov">Point at an object to see where it’s from. Click to open its project.</span><span class="tap">Tap an object to open its project.</span></p>
+    <div class="mx-filter" role="group" aria-label="Show objects from">
+      <button type="button" data-f="all" aria-pressed="true">All<span>31</span></button>
+      <button type="button" data-f="01" aria-pressed="false">Inside Out<span>10</span></button>
+      <button type="button" data-f="02" aria-pressed="false">Steam, Redrawn<span>10</span></button>
+      <button type="button" data-f="03" aria-pressed="false">CLIPO<span>6</span></button>
+      <button type="button" data-f="04" aria-pressed="false">Ritual, Boxed<span>5</span></button>
+    </div>
+  </div>
+  <div class="matrix" data-f="all">
+    <div class="mx-grid" aria-hidden="true"></div>
+    <div class="mx-x" aria-hidden="true"></div><div class="mx-y" aria-hidden="true"></div><div class="mx-read meta" aria-hidden="true"></div>
+    <div class="mx-objs">
+      <a class="obj" data-p="01" href="inside-out.html" style="--c:4;--r:4;--mc:0;--mr:2;--s:0.82;--rot:3deg">
+        <img src="assets/matrix/io-tp1.webp" alt="" width="180" height="289" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 01</b>Brush attachment<i>01 Inside Out</i></span>
+      </a>
+      <a class="obj" data-p="01" href="inside-out.html" style="--c:7;--r:2;--mc:3;--mr:3;--s:0.82;--rot:-2deg">
+        <img src="assets/matrix/io-tp3.webp" alt="" width="265" height="173" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 02</b>Teardown part<i>01 Inside Out</i></span>
+      </a>
+      <a class="obj" data-p="01" href="inside-out.html" style="--c:11;--r:3;--mc:2;--mr:10;--s:0.82;--rot:3deg">
+        <img src="assets/matrix/io-tp4.webp" alt="" width="207" height="203" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 03</b>Teardown part<i>01 Inside Out</i></span>
+      </a>
+      <a class="obj" data-p="01" href="inside-out.html" style="--c:1;--r:0;--mc:3;--mr:10;--s:0.82;--rot:-2deg">
+        <img src="assets/matrix/io-tp5.webp" alt="" width="138" height="251" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 04</b>Steam plate, ceramic coated<i>01 Inside Out</i></span>
+      </a>
+      <a class="obj" data-p="01" href="inside-out.html" style="--c:8;--r:1;--mc:3;--mr:6;--s:1.1;--rot:-2deg">
+        <img src="assets/matrix/io-tp6.webp" alt="" width="215" height="316" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 05</b>Power plug<i>01 Inside Out</i></span>
+      </a>
+      <a class="obj" data-p="01" href="inside-out.html" style="--c:2;--r:2;--mc:3;--mr:8;--s:0.82;--rot:0deg">
+        <img src="assets/matrix/io-tp7.webp" alt="" width="189" height="163" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 06</b>Teardown part<i>01 Inside Out</i></span>
+      </a>
+      <a class="obj" data-p="01" href="inside-out.html" style="--c:10;--r:0;--mc:4;--mr:5;--s:0.72;--rot:3deg">
+        <img src="assets/matrix/io-tp8.webp" alt="" width="94" height="108" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 07</b>Teardown part<i>01 Inside Out</i></span>
+      </a>
+      <a class="obj" data-p="01" href="inside-out.html" style="--c:8;--r:4;--mc:4;--mr:9;--s:0.7;--rot:0deg">
+        <img src="assets/matrix/io-tp9.webp" alt="" width="137" height="64" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 08</b>Teardown part<i>01 Inside Out</i></span>
+      </a>
+      <a class="obj" data-p="01" href="inside-out.html" style="--c:1;--r:3;--mc:3;--mr:4;--s:1.3;--rot:-2deg">
+        <img src="assets/matrix/io-agaro.webp" alt="" width="178" height="360" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 09</b>Agaro Signify, as bought<i>01 Inside Out</i></span>
+      </a>
+      <a class="obj" data-p="01" href="inside-out.html" style="--c:5;--r:2;--mc:5;--mr:5;--s:0.82;--rot:0deg">
+        <img src="assets/matrix/io-tank.webp" alt="" width="360" height="344" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 10</b>Water tank, in CAD<i>01 Inside Out</i></span>
+      </a>
+      <a class="obj" data-p="02" href="steam-redrawn.html" style="--c:11;--r:2;--mc:0;--mr:10;--s:0.82;--rot:0deg">
+        <img src="assets/matrix/sr-lid.webp" alt="" width="360" height="125" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 11</b>Top shell<i>02 Steam, Redrawn</i></span>
+      </a>
+      <a class="obj" data-p="02" href="steam-redrawn.html" style="--c:7;--r:0;--mc:1;--mr:10;--s:0.72;--rot:0deg">
+        <img src="assets/matrix/sr-plate.webp" alt="" width="286" height="283" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 12</b>Nozzle plate<i>02 Steam, Redrawn</i></span>
+      </a>
+      <a class="obj" data-p="02" href="steam-redrawn.html" style="--c:0;--r:5;--mc:0;--mr:7;--s:0.82;--rot:0deg">
+        <img src="assets/matrix/sr-heater.webp" alt="" width="360" height="213" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 13</b>Heating block<i>02 Steam, Redrawn</i></span>
+      </a>
+      <a class="obj" data-p="02" href="steam-redrawn.html" style="--c:10;--r:4;--mc:0;--mr:6;--s:0.6;--rot:0deg">
+        <img src="assets/matrix/sr-pump.webp" alt="" width="130" height="243" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 14</b>Pump<i>02 Steam, Redrawn</i></span>
+      </a>
+      <a class="obj" data-p="02" href="steam-redrawn.html" style="--c:6;--r:5;--mc:1;--mr:0;--s:0.82;--rot:-4deg">
+        <img src="assets/matrix/sr-tank.webp" alt="" width="300" height="360" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 15</b>Water tank<i>02 Steam, Redrawn</i></span>
+      </a>
+      <a class="obj" data-p="02" href="steam-redrawn.html" style="--c:5;--r:0;--mc:2;--mr:6;--s:0.62;--rot:-2deg">
+        <img src="assets/matrix/sr-trigger.webp" alt="" width="135" height="218" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 16</b>Thumb controls<i>02 Steam, Redrawn</i></span>
+      </a>
+      <a class="obj" data-p="02" href="steam-redrawn.html" style="--c:2;--r:4;--mc:0;--mr:1;--s:0.66;--rot:0deg">
+        <img src="assets/matrix/sr-tube.webp" alt="" width="215" height="272" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 17</b>Steam tube<i>02 Steam, Redrawn</i></span>
+      </a>
+      <a class="obj" data-p="02" href="steam-redrawn.html" style="--c:4;--r:3;--mc:0;--mr:4;--s:1.1;--rot:0deg">
+        <img src="assets/matrix/sr-housing.webp" alt="" width="360" height="173" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 18</b>Head housing<i>02 Steam, Redrawn</i></span>
+      </a>
+      <a class="obj" data-p="02" href="steam-redrawn.html" style="--c:5;--r:1;--mc:4;--mr:2;--s:1.35;--rot:-2deg">
+        <img src="assets/matrix/sr-persp.webp" alt="" width="227" height="360" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 19</b>The finished steamer<i>02 Steam, Redrawn</i></span>
+      </a>
+      <a class="obj" data-p="02" href="steam-redrawn.html" style="--c:0;--r:1;--mc:0;--mr:9;--s:0.82;--rot:2deg">
+        <img src="assets/matrix/sr-top.webp" alt="" width="190" height="360" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 20</b>Top view<i>02 Steam, Redrawn</i></span>
+      </a>
+      <a class="obj" data-p="03" href="clipo.html" style="--c:2;--r:5;--mc:4;--mr:0;--s:0.82;--rot:2deg">
+        <img src="assets/matrix/cl-v1.webp" alt="" width="360" height="336" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 21</b>CLIPO in the hand, view 1<i>03 CLIPO</i></span>
+      </a>
+      <a class="obj" data-p="03" href="clipo.html" style="--c:1;--r:1;--mc:4;--mr:8;--s:1.15;--rot:-2deg">
+        <img src="assets/matrix/cl-v2.webp" alt="" width="301" height="360" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 22</b>CLIPO in the hand, view 2<i>03 CLIPO</i></span>
+      </a>
+      <a class="obj" data-p="03" href="clipo.html" style="--c:4;--r:1;--mc:2;--mr:2;--s:0.82;--rot:-2deg">
+        <img src="assets/matrix/cl-v3.webp" alt="" width="360" height="330" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 23</b>CLIPO in the hand, view 3<i>03 CLIPO</i></span>
+      </a>
+      <a class="obj" data-p="03" href="clipo.html" style="--c:5;--r:5;--mc:5;--mr:0;--s:0.82;--rot:3deg">
+        <img src="assets/matrix/cl-v4.webp" alt="" width="360" height="299" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 24</b>CLIPO in the hand, view 4<i>03 CLIPO</i></span>
+      </a>
+      <a class="obj" data-p="03" href="clipo.html" style="--c:0;--r:3;--mc:2;--mr:5;--s:0.9;--rot:2deg">
+        <img src="assets/matrix/cl-clay.webp" alt="" width="360" height="152" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 25</b>Grip model<i>03 CLIPO</i></span>
+      </a>
+      <a class="obj" data-p="03" href="clipo.html" style="--c:10;--r:1;--mc:5;--mr:6;--s:1.1;--rot:0deg">
+        <img src="assets/matrix/cl-render.webp" alt="" width="227" height="300" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 26</b>Thumb grip and base<i>03 CLIPO</i></span>
+      </a>
+      <a class="obj" data-p="04" href="ritual-boxed.html" style="--c:3;--r:1;--mc:2;--mr:1;--s:1.05;--rot:2deg">
+        <img src="assets/matrix/rb-pat1.webp" alt="" width="310" height="360" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 27</b>Window pattern<i>04 Ritual, Boxed</i></span>
+      </a>
+      <a class="obj" data-p="04" href="ritual-boxed.html" style="--c:11;--r:4;--mc:5;--mr:3;--s:0.82;--rot:2deg">
+        <img src="assets/matrix/rb-pat2.webp" alt="" width="223" height="360" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 28</b>Border pattern<i>04 Ritual, Boxed</i></span>
+      </a>
+      <a class="obj" data-p="04" href="ritual-boxed.html" style="--c:8;--r:3;--mc:1;--mr:7;--s:1.25;--rot:-4deg">
+        <img src="assets/matrix/rb-box.webp" alt="" width="320" height="190" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 29</b>The kit, opened<i>04 Ritual, Boxed</i></span>
+      </a>
+      <a class="obj" data-p="04" href="ritual-boxed.html" style="--c:10;--r:5;--mc:2;--mr:0;--s:0.82;--rot:0deg">
+        <img src="assets/matrix/rb-closed.webp" alt="" width="300" height="299" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 30</b>The kit, closed<i>04 Ritual, Boxed</i></span>
+      </a>
+      <a class="obj" data-p="04" href="ritual-boxed.html" style="--c:6;--r:3;--mc:2;--mr:9;--s:0.82;--rot:0deg">
+        <img src="assets/matrix/rb-lid.webp" alt="" width="284" height="300" loading="lazy" decoding="async">
+        <span class="cap"><b>Fig. 31</b>Lid artwork<i>04 Ritual, Boxed</i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================
+     EDITING: each sheet below starts with a comment. Text is the words
+     between the tags; images are the src="assets/…" paths.
+     =================================================================== -->
+
+<!-- SHEET 02 · INSIDE OUT (kraft) — edit title, line, paragraph, spec table, image -->
+<section class="sheet s1" id="inside-out" aria-labelledby="h-io">
+  <div class="bar"><span>Project 01</span><span>Inside Out · Product analysis</span><span>Agaro Signify, model 33654</span><span>Sheet 02 / 09</span></div>
+  <div class="grid">
+    <figure data-loupe><img src="assets/work/inside-out/teardown-board.webp" alt="Every part of the Agaro Signify steamer laid out after our teardown" loading="lazy"><figcaption class="lbl">Fig. 2.1 · 28 screws, 2 washers, every part on the table</figcaption></figure>
+    <div class="txt">
+      <h3 id="h-io">Inside Out</h3>
+      <p class="big">₹499 to make. <em>₹2,200</em> to buy.</p>
+      <p>We took the Agaro Signify steamer down to its last screw to see how you use it, how it works, what it’s made of and where the money goes. A group project.</p>
+      <div class="end">
+        <table class="spec">
+          <tr><td>Fasteners</td><td><b>28</b> screws, 2 washers</td></tr>
+          <tr><td>Benchmarked</td><td><b>23</b> steamers, 8 direct</td></tr>
+          <tr><td>User tests</td><td><b>8</b>, each over 18 steps</td></tr>
+          <tr><td>Cost to make</td><td><b>₹498.90</b> from a 53-line BOM</td></tr>
+        </table>
+        <a class="tlink" href="inside-out.html">Read the teardown</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHEET 03 · FORM — STEAM, REDRAWN (black placard + exploded view) -->
+<section class="sheet s2" id="form" aria-labelledby="h-sr">
+  <div class="bar"><span>Project 02</span><span>Form · Steam, Redrawn</span><span>Handheld garment steamer · Individual</span><span>Sheet 03 / 09</span></div>
+  <div class="grid">
+    <div class="txt">
+      <h3 id="h-sr">Steam, Redrawn</h3>
+      <p class="line">Fill it. Hold it. Steam it.</p>
+      <p>The handle loop keeps your hand behind the hot head, the steam button sits under your thumb, and the weight stays low. Nine clay forms and six foam models got it there.</p>
+      <table class="spec">
+        <tr><td>Height</td><td><b>302 mm</b></td></tr>
+        <tr><td>Parts</td><td><b>21</b>, 14 custom</td></tr>
+        <tr><td>Finish</td><td>Grainy black ABS, frosted ice-blue tank</td></tr>
+      </table>
+      <a class="tlink" href="steam-redrawn.html">Read the project</a>
+    </div>
+    <figure class="plate" data-loupe>
+      <img src="assets/steamer-render.jpg" alt="Render of my steamer in grainy black with a frosted ice-blue tank, front and back" loading="lazy">
+      <div class="co l" style="--x:11%;--y:20%;--len:18px"><i></i><s></s><span><b>01</b>Aluminium nozzle plate</span></div>
+      <div class="co r" style="--x:67%;--y:32%;--len:70px"><i></i><s></s><span><b>02</b>Steam button under your thumb</span></div>
+      <div class="co l" style="--x:39%;--y:53%;--len:90px"><i></i><s></s><span><b>03</b>Open handle loop</span></div>
+      <div class="co r" style="--x:75%;--y:78%;--len:36px"><i></i><s></s><span><b>04</b>Frosted tank shows the level</span></div>
+      <figcaption class="lbl">Fig. 3.1 · Final CMF, front and back. Scroll on to take it apart.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- SHEET 03b · FORM — the exploded steamer (scroll). Edit the four text blocks inside .copy -->
+<section class="track" id="track" aria-label="Featured project: Steam, Redrawn">
+  <div class="stage">
+    <div class="bar" aria-hidden="true"><span>Project 02</span><span>Form · Exploded view</span><span>Eleven parts, each with a job</span><span>Sheet 03 / 09</span></div>
+    <div class="bigtype" id="bigtype" aria-hidden="true">Steam, Redrawn</div>
+    <div class="model" id="model" role="img" aria-label="My garment steamer, first closed, then opened up into its eleven parts">
+      <div class="floor" id="floor"></div>
+    </div>
+    <div class="copy">
+      <div class="ch" data-in="-1" data-out="0.22">
+        <h2>Every part needs a reason to be there.</h2>
+        <p>Here is the steamer I designed. Keep scrolling and it comes apart.</p>
+      </div>
+      <div class="ch" data-in="0.27" data-out="0.52">
+        <h2>Looks good in CAD. Now make it come apart.</h2>
+      </div>
+      <div class="ch" data-in="0.56" data-out="0.84">
+        <div class="k meta">Eleven parts, each with a job</div>
+        <h2>Fill it. Hold it. Steam it.</h2>
+        <p>I wanted a steamer you can hold for a long session without your hand going near the heat.</p>
+      </div>
+      <div class="ch" data-in="0.86" data-out="2">
+        <h2>Steam, Redrawn.</h2>
+        <p>Follow it from brief to form, CAD, colour and material, and a working prototype.</p>
+        <div class="links"><a class="tlink" href="steam-redrawn.html">Read the project</a><a class="tlink" href="#nail-cutter">Next: the nail cutter</a></div>
+      </div>
+    </div>
+    <div class="rail meta" aria-hidden="true">
+      <div class="steps" id="steps"><span>Closed</span><span>Opening</span><span>Every part</span></div>
+      <s id="bar"></s>
+    </div>
+  </div>
+</section>
+
+<!-- SHEET 04 · NAIL CUTTER — CLIPO (cobalt blueprint, with the scan) -->
+<section class="sheet s3" id="nail-cutter" aria-labelledby="h-cl">
+  <div class="bar"><span>Project 03</span><span>Nail cutter · CLIPO</span><span>Ergonomics study · with Atharva and Vaidehi</span><span>Sheet 04 / 09</span></div>
+  <div class="bp">
+    <div class="ttl">
+      <div class="lbl">Nail cutter, under ₹100</div>
+      <h3 id="h-cl">CLIPO</h3>
+      <p>One nail cutter, one size, every hand. We measured twenty hands and rebuilt the grip around them.</p>
+    </div>
+    <figure class="draw parts"><div class="lbl">Fig. 4.1 · Parts</div><img src="assets/work/clipo/parts.webp" alt="Line drawing of a nail cutter's parts" loading="lazy"></figure>
+    <figure class="draw hand"><div class="lbl">Fig. 4.2 · Hand data, 5.7 to 7.75 in long</div><img src="assets/work/clipo/hands.webp" alt="Line drawing of a hand with measurement lines" loading="lazy"></figure>
+    <div class="pts">
+      <div class="lbl">Where the cutter fails the hand</div>
+      <ol>
+        <li>The filer is tucked in too tight to pull out</li>
+        <li>Tapered ends leave two fingers unsupported</li>
+        <li>The body is too small to hold securely</li>
+        <li>The narrow lever slips under pressure</li>
+      </ol>
+    </div>
+    <figure class="ren scan" data-scan style="--x: 46%">
+      <img class="sc-photo" src="assets/clipo-scan-photo.webp" alt="Render of the two CLIPO grip attachments: a textured thumb pad and a slide-on channel" loading="lazy">
+      <div class="sc-blue" aria-hidden="true">
+        <img src="assets/clipo-scan-blue.webp" alt="" loading="lazy">
+        <span class="sc-co" style="left:10%;top:56%">C1 · Textured thumb pad</span>
+        <span class="sc-co" style="left:60%;top:14%">C2 · Slide-on channel</span>
+      </div>
+      <div class="sc-line" aria-hidden="true"><b>‹ ›</b></div>
+      <div class="sc-tag" aria-hidden="true"><span class="sc-l">Blueprint</span><span class="sc-r">Render</span></div>
+      <input class="sc-range" type="range" min="0" max="100" value="46" aria-label="Scan the render: slide left for the render, right for the blueprint">
+    </figure>
+    <div class="read">
+      <div>
+        <div class="lbl">Fig. 4.3 · The fix</div>
+        <p class="line">Small object. Big grip.</p>
+        <p>A slide-on base adds length for your ring and little fingers, and a wider thumb pad stops the lever slipping. That fixes two of the four problems.</p>
+        <p class="hint-hov lbl">Move across the render to scan it.</p><p class="hint-tap lbl">Drag across the render to scan it.</p>
+      </div>
+      <div>
+        <a class="tlink" href="clipo.html">Read the study</a>
+        <div class="scale" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8 in</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHEET 05 · PACKAGING — RITUAL, BOXED (marigold poster) -->
+<section class="sheet s4" id="packaging" aria-labelledby="h-rb">
+  <div class="bar"><span>Project 04</span><span>Packaging · Ritual, Boxed</span><span>For Phool</span><span>Sheet 05 / 09</span></div>
+  <div class="grid poster">
+    <h3 id="h-rb">Ritual,<br>Boxed</h3>
+    <div class="side">
+      <div>
+        <p class="line">Nine items and a fold-out guide to every step.</p>
+        <p>People weren’t skipping the ritual. They were skipping its meaning. This Ganesh Chaturthi kit carries the story, the order of steps and why each one matters.</p>
+      </div>
+      <div>
+        <div class="sw" aria-label="Kit colours"><i style="background:#9C2823"></i><i style="background:#EF6D33"></i><i style="background:#A2B4C0"></i><i style="background:#822046"></i><i style="background:#3D702D"></i></div>
+        <a class="tlink" href="ritual-boxed.html">Read the project</a>
+      </div>
+    </div>
+    <figure data-loupe><img src="assets/work/ritual-boxed/hero.webp" alt="The Ganesh Chaturthi pooja kit, opened up" loading="lazy"><figcaption class="lbl">Fig. 5.1 · The kit, opened up</figcaption></figure>
+    <div class="cols">
+      <div><b>71.3%</b>don’t know what the rituals mean</div>
+      <div><b>14 → 6</b>concepts, then a shortlist</div>
+      <div><b>9 items</b>from cloth to kapoor</div>
+      <div><b>1 guide</b>folds out, step by step</div>
+    </div>
+  </div>
+</section>
+
+<!-- SHEET 06 · THE WORK, COUNTED (black) -->
+<section class="sheet" id="numbers" aria-labelledby="h-nu">
+  <div class="bar"><span>Data</span><span>The work, counted</span><span>From the four projects above</span><span>Sheet 06 / 09</span></div>
+  <h2 class="big" id="h-nu">The work, counted</h2>
+  <div class="grid nums">
+    <div class="n"><strong data-count>28</strong><p>screws held the Agaro steamer shut.</p><p class="meta"><i style="--c:var(--kraft)"></i>01 Inside Out</p></div>
+    <div class="n"><strong data-count>20</strong><p>hands measured to find where a standard nail cutter fails.</p><p class="meta"><i style="--c:var(--blueprint)"></i>03 CLIPO</p></div>
+    <div class="n"><strong>9<small> + </small>6</strong><p>clay forms and foam models before one felt right.</p><p class="meta"><i style="--c:var(--ice)"></i>02 Steam, Redrawn</p></div>
+    <div class="n wide"><strong>₹499<small> vs </small>₹2,200</strong><p>what the Agaro costs to make, and what you pay for it.</p><p class="meta"><i style="--c:var(--kraft)"></i>01 Inside Out</p></div>
+    <div class="n"><strong>14<small> → </small>6</strong><p>pooja kit ideas, cut down to a shortlist.</p><p class="meta"><i style="--c:var(--marigold)"></i>04 Ritual, Boxed</p></div>
+  </div>
+</section>
+
+<!-- SHEET 07 · ARCHIVE — three openable groups. Each tile opens the <dialog> with the same id further down.
+     To add an image: put it in assets/archive/<group>/ and copy a <figure> line inside that group's dialog. -->
+<section class="sheet sp" id="archive" aria-labelledby="h-ar">
+  <div class="bar"><span>Archive</span><span>Also in the archive</span><span>3 collections, 42 images</span><span>Sheet 07 / 09</span></div>
+  <h2 class="big" id="h-ar">Also in the archive</h2>
+  <ul class="grid arch">
+    <li><button type="button" class="arch-open" data-gal="g-renders" aria-haspopup="dialog"><img src="assets/archive/cover-renders.webp" alt="Insect chess pieces on a teal board" loading="lazy"><b>Renders</b><span class="meta">Insect chess, teapot, office chair and digital sketches · 25 images</span><span class="open">Open</span></button></li>
+    <li><button type="button" class="arch-open" data-gal="g-interactive" aria-haspopup="dialog"><img src="assets/archive/cover-interactive.webp" alt="Painted sun motif over a pair of eyes" loading="lazy"><b>Interactive visuals</b><span class="meta">Audio-reactive particles and face tracking · 6 images</span><span class="open">Open</span></button></li>
+    <li><button type="button" class="arch-open" data-gal="g-bandhani" aria-haspopup="dialog"><img src="assets/archive/cover-bandhani.webp" alt="Close-up of red bandhani cloth" loading="lazy"><b>Bandhani</b><span class="meta">Research and documentation in Kutch · 11 images</span><span class="open">Open</span></button></li>
+  </ul>
+</section>
+
+<!-- ARCHIVE GALLERIES — one <dialog> per tile -->
+<dialog class="gal t-dark" id="g-renders" aria-labelledby="gt-renders">
+  <div class="gal-in">
+    <div class="bar"><span>Archive</span><span>Renders</span><span>Blender, Fusion and Photoshop</span><button type="button" class="gal-x">Close</button></div>
+    <h2 class="gal-t" id="gt-renders">Renders</h2>
+    <p class="gal-lead">Blender and Fusion renders where I play with environment and lighting, plus digital sketches in Photoshop.</p>
+    <h3 class="gal-h">Insect chess</h3>
+    <div class="gal-grid">
+      <figure><img src="assets/archive/renders/01.webp" alt="Insect chess pieces lined up on a teal board: dragonfly, ant, snake" loading="lazy"><figcaption class="meta">Final render, Blender</figcaption></figure>
+      <figure><img src="assets/archive/renders/02.webp" alt="Two armies of insect chess pieces facing each other across the board" loading="lazy"><figcaption class="meta">Both sides set up</figcaption></figure>
+      <figure><img src="assets/archive/renders/03.webp" alt="Red insect chess pieces in close-up" loading="lazy"><figcaption class="meta">The red side</figcaption></figure>
+      <figure><img src="assets/archive/renders/04.webp" alt="Low-angle render of a beetle piece with the snake behind" loading="lazy"><figcaption class="meta">Low angle</figcaption></figure>
+      <figure><img src="assets/archive/renders/05.webp" alt="Four modelling viewports with the chess board and pieces" loading="lazy"><figcaption class="meta">Modelling the board and pieces</figcaption></figure>
+      <figure><img src="assets/archive/renders/06.webp" alt="Blender viewport with the board lit from one side" loading="lazy"><figcaption class="meta">Lighting in Blender</figcaption></figure>
+      <figure><img src="assets/archive/renders/07.webp" alt="Blender viewport with the red pieces and material panel" loading="lazy"><figcaption class="meta">Look development in Blender</figcaption></figure>
+      <figure><img src="assets/archive/renders/08.webp" alt="Untextured pieces in flat colours in the Blender viewport" loading="lazy"><figcaption class="meta">Clay colours before texturing</figcaption></figure>
+    </div>
+    <h3 class="gal-h">Teapot</h3>
+    <div class="gal-grid">
+      <figure><img src="assets/archive/renders/09.webp" alt="Teal teapot with a yellow lid on a counter" loading="lazy"><figcaption class="meta">Three-quarter view</figcaption></figure>
+      <figure><img src="assets/archive/renders/10.webp" alt="Teapot close up from the spout side" loading="lazy"><figcaption class="meta">Close up</figcaption></figure>
+      <figure><img src="assets/archive/renders/11.webp" alt="Teapot side view against tiled wall" loading="lazy"><figcaption class="meta">Side view</figcaption></figure>
+      <figure><img src="assets/archive/renders/12.webp" alt="Top-down view into the teapot with the lid off" loading="lazy"><figcaption class="meta">From above</figcaption></figure>
+    </div>
+    <h3 class="gal-h">Office chair</h3>
+    <div class="gal-grid">
+      <figure><img src="assets/archive/renders/13.webp" alt="Office chair with mesh back and orange seat on grey" loading="lazy"><figcaption class="meta">Studio render</figcaption></figure>
+      <figure><img src="assets/archive/renders/14.webp" alt="Office chair from the front three-quarter" loading="lazy"><figcaption class="meta">Three-quarter view</figcaption></figure>
+      <figure><img src="assets/archive/renders/15.webp" alt="Office chair side view under a spotlight" loading="lazy"><figcaption class="meta">Side view</figcaption></figure>
+      <figure><img src="assets/archive/renders/16.webp" alt="The chair at a desk in a rendered room" loading="lazy"><figcaption class="meta">In context</figcaption></figure>
+    </div>
+    <h3 class="gal-h">Digital sketches</h3>
+    <div class="gal-grid">
+      <figure><img src="assets/archive/renders/21.webp" alt="Digital sketch of the Amazon Echo Pop with plastic and fabric mesh callouts" loading="lazy"><figcaption class="meta">Amazon Echo Pop</figcaption></figure>
+      <figure><img src="assets/archive/renders/22.webp" alt="Digital sketch of a Braun noise gate pedal with metal body and volume toggle callouts" loading="lazy"><figcaption class="meta">Braun noise gate</figcaption></figure>
+      <figure><img src="assets/archive/renders/23.webp" alt="Digital sketch of the Google Home with orthographic views and a 3D-printed fabric mesh note" loading="lazy"><figcaption class="meta">Google Home</figcaption></figure>
+      <figure><img src="assets/archive/renders/24.webp" alt="Digital sketch of a red concertina lamp with metal and LED callouts" loading="lazy"><figcaption class="meta">Maxim Maximov lamp</figcaption></figure>
+      <figure><img src="assets/archive/renders/25.webp" alt="Digital sketch of a stainless steel bottle with cap and body views" loading="lazy"><figcaption class="meta">Stainless steel bottle</figcaption></figure>
+    </div>
+    <h3 class="gal-h">Product visualisation · Bvlgari snake neckpiece</h3>
+    <div class="gal-grid">
+      <figure><img src="assets/archive/renders/17.webp" alt="Digital sketch of a snake neckpiece with pendant and ring on black" loading="lazy"><figcaption class="meta">Final piece</figcaption></figure>
+      <figure><img src="assets/archive/renders/18.webp" alt="Digital sketch of a snake pendant with a green stone" loading="lazy"><figcaption class="meta">Close-up sketch: the pendant</figcaption></figure>
+      <figure><img src="assets/archive/renders/19.webp" alt="Close-up of the snake coil wrapped around the stone" loading="lazy"><figcaption class="meta">Close-up sketch: the coil</figcaption></figure>
+      <figure><img src="assets/archive/renders/20.webp" alt="Digital sketch of a green cabochon stone" loading="lazy"><figcaption class="meta">Close-up sketch: the stone</figcaption></figure>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="gal t-dark" id="g-interactive" aria-labelledby="gt-interactive">
+  <div class="gal-in">
+    <div class="bar"><span>Archive</span><span>Interactive visuals</span><span>TouchDesigner</span><button type="button" class="gal-x">Close</button></div>
+    <h2 class="gal-t" id="gt-interactive">Interactive visuals</h2>
+    <p class="gal-lead">Visuals that answer back: particles that move with the music, and painted eyes that follow a face tracker.</p>
+    <div class="gal-grid">
+      <figure><img src="assets/archive/interactive/01.webp" alt="Particle cloud reacting to sound in TouchDesigner" loading="lazy"><figcaption class="meta">Audio-reactive particles</figcaption></figure>
+      <figure><img src="assets/archive/interactive/02.webp" alt="Particle cloud in TouchDesigner, quieter moment" loading="lazy"><figcaption class="meta">Particle field, second state</figcaption></figure>
+      <figure><img src="assets/archive/interactive/03.webp" alt="Close-up of glowing particle clusters" loading="lazy"><figcaption class="meta">Particles up close</figcaption></figure>
+      <figure><img src="assets/archive/interactive/04.webp" alt="Painted orange sun motif over a pair of eyes, with the node patch below" loading="lazy"><figcaption class="meta">Painted eyes that follow a face tracker</figcaption></figure>
+      <figure><img src="assets/archive/interactive/05.webp" alt="Painted blue fish motif over a pair of eyes" loading="lazy"><figcaption class="meta">A second painted layer</figcaption></figure>
+      <figure><img src="assets/archive/interactive/06.webp" alt="Face-tracking points marked on a pair of eyes" loading="lazy"><figcaption class="meta">The tracking points</figcaption></figure>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="gal t-kraft-g" id="g-bandhani" aria-labelledby="gt-bandhani">
+  <div class="gal-in">
+    <div class="bar"><span>Archive</span><span>Bandhani</span><span>With Mr Adil Khatri and Ms Khaziya Khatri</span><button type="button" class="gal-x">Close</button></div>
+    <h2 class="gal-t" id="gt-bandhani">Bandhani</h2>
+    <p class="gal-lead">Bandhani is resist-dyeing from Kutch: cloth is tied in tiny knots, then dyed. I documented pieces made by the Khatri community, how tight or loose tying changes the dye spread, and the motifs each piece is built from.</p>
+    <div class="gal-grid">
+      <figure><img src="assets/archive/bandhani/01.webp" alt="Dark bandhani fabric draped in soft folds" loading="lazy"><figcaption class="meta">The collection</figcaption></figure>
+      <figure><img src="assets/archive/bandhani/02.webp" alt="Close-up of red bandhani with a gold border" loading="lazy"><figcaption class="meta">Fine dots and a gold border</figcaption></figure>
+      <figure><img src="assets/archive/bandhani/03.webp" alt="Red and white bandhani with tied-dot stripes" loading="lazy"><figcaption class="meta">Stripes of tied dots</figcaption></figure>
+      <figure><img src="assets/archive/bandhani/04.webp" alt="Red bandhani with a beaded edge" loading="lazy"><figcaption class="meta">Border detail</figcaption></figure>
+      <figure><img src="assets/archive/bandhani/05.webp" alt="Red bandhani with a white band, vertical" loading="lazy"><figcaption class="meta">Tied dots with a white band</figcaption></figure>
+      <figure><img src="assets/archive/bandhani/06.webp" alt="Red bandhani with a repeating motif" loading="lazy"><figcaption class="meta">Repeat motif</figcaption></figure>
+      <figure><img src="assets/archive/bandhani/07.webp" alt="Black bandhani with red and yellow circles" loading="lazy"><figcaption class="meta">Black with red</figcaption></figure>
+      <figure><img src="assets/archive/bandhani/08.webp" alt="Red bandhani with large circular motifs and a gold band" loading="lazy"><figcaption class="meta">Large dyed motif</figcaption></figure>
+      <figure><img src="assets/archive/bandhani/09.webp" alt="Black bandhani shawl with a red edge, laid flat" loading="lazy"><figcaption class="meta">A full piece</figcaption></figure>
+      <figure><img src="assets/archive/bandhani/10.webp" alt="Pencil drawing of a circular bandhani motif made of dots" loading="lazy"><figcaption class="meta">Motif drawn from the cloth</figcaption></figure>
+      <figure><img src="assets/archive/bandhani/11.webp" alt="Sketch sheet naming motifs: Kungra, Kairi, Aankdo, Laalar, Jermer, Aambadal, Macchhikando" loading="lazy"><figcaption class="meta">Motif names</figcaption></figure>
+    </div>
+  </div>
+</dialog>
+
+<!-- SHEET 08 · ABOUT (kraft) — portrait goes in the grey box -->
+<section class="sheet" id="about" aria-labelledby="h-ab">
+  <div class="bar"><span>Designer</span><span>About me</span><span>Mumbai</span><span>Sheet 08 / 09</span></div>
+  <p class="about-big" id="h-ab">Hi, I’m<br>Kashika.</p>
+  <div class="grid about">
+    <img class="portrait" src="assets/portrait.webp" alt="Kashika smiling, chin resting on one hand" width="1200" height="1500" loading="lazy" decoding="async">
+    <div class="say">
+      <p class="lead">I start with the people who use an object. I watch them, measure their hands and ask where it lets them down. Then I change what needs changing, whether that’s the grip, the form, the colour or the box it comes in.</p>
+      <div class="lists">
+        <div><h4>Education</h4><ul>
+          <li>B.Des, Product design (PPD)<span>BITSDES · 2024 to now</span></li>
+          <li>Higher secondary, Humanities<span>Hills High School · 2024</span></li>
+          <li>Secondary<span>J.H. Ambani Saraswati Vidyamandir · 2022</span></li>
+        </ul></div>
+        <div><h4>Experience</h4><ul>
+          <li>Akhada (sports event)<span>Creatives team · 2026<br>Logistics team · 2027</span></li>
+          <li>Packaging and product design intern<span>Poshis Global · 2026</span></li>
+          <li>Design researcher<span>200 Million Artisans · 2025</span></li>
+          <li>Apparel design<span>IIT Bombay dance club, Inter-BITS jersey</span></li>
+          <li>Design head, annual function<span>Hills High School · 2023</span></li>
+        </ul></div>
+        <div><h4>Skills</h4><ul>
+          <li>Product sketching</li><li>Product research</li><li>Prototyping</li><li>3D modelling</li><li>Visual communication</li><li>Interactive visuals, animation</li>
+        </ul></div>
+        <div><h4>Tools</h4><ul class="tools">
+          <li><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path d="m.129 20.202 14.7-9.136h7.625c.235 0 .445.188.445.445 0 .21-.092.305-.21.375l-7.222 4.323c-.47.283-.633.845-.633 1.265l-.008 2.725H24V4.362a.561.561 0 0 0-.585-.562h-8.752L0 12.893V20.2h.129z"/></svg>Fusion 360</li><li><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.85 8.42c-.37-.15-.77-.21-1.18-.2-.26 0-.49 0-.68.01-.2-.01-.34 0-.41.01v3.36c.14.01.27.02.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03.01-.31-.07-.62-.23-.89-.17-.26-.41-.46-.7-.57zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.899c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.391 11.65c-.399.56-.959.98-1.609 1.22-.68.25-1.43.34-2.25.34-.24 0-.4 0-.5-.01s-.24-.01-.43-.01v3.209c.01.07-.04.131-.11.141H5.52c-.08 0-.12-.041-.12-.131V6.42c0-.07.03-.11.1-.11.17 0 .33 0 .56-.01.24-.01.49-.01.76-.02s.56-.01.87-.02c.31-.01.61-.01.91-.01.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.149.42.229.85.229 1.3.001.86-.199 1.57-.6 2.13zm7.091 3.89c-.28.4-.671.709-1.12.891-.49.209-1.09.318-1.811.318-.459 0-.91-.039-1.359-.129-.35-.061-.7-.17-1.02-.32-.07-.039-.121-.109-.111-.189v-1.74c0-.029.011-.07.041-.09.029-.02.06-.01.09.01.39.23.8.391 1.24.49.379.1.779.15 1.18.15.38 0 .65-.051.83-.141.16-.07.27-.24.27-.42 0-.141-.08-.27-.24-.4-.16-.129-.489-.279-.979-.471-.51-.18-.979-.42-1.42-.719-.31-.221-.569-.51-.761-.85-.159-.32-.239-.67-.229-1.021 0-.43.12-.84.341-1.21.25-.4.619-.72 1.049-.92.469-.239 1.059-.349 1.769-.349.41 0 .83.03 1.24.09.3.04.59.12.86.23.039.01.08.05.1.09.01.04.02.08.02.12v1.63c0 .04-.02.08-.05.1-.09.02-.14.02-.18 0-.3-.16-.62-.27-.96-.34-.37-.08-.74-.13-1.12-.13-.2-.01-.41.02-.601.07-.129.03-.24.1-.31.2-.05.08-.08.18-.08.27s.04.18.101.26c.09.11.209.2.34.27.229.12.47.23.709.33.541.18 1.061.43 1.541.73.33.209.6.49.789.83.16.318.24.67.23 1.029.011.471-.129.94-.389 1.331z"/></svg>Adobe Photoshop</li><li><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.53 10.73c-.1-.31-.19-.61-.29-.92-.1-.31-.19-.6-.27-.89-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.14.51-.29.98-.44 1.4h2.54c-.06-.211-.14-.46-.23-.721-.09-.269-.18-.559-.27-.859zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zM14.7 16.83h-2.091c-.069.01-.139-.04-.159-.11l-.82-2.38H7.91l-.76 2.35c-.02.09-.1.15-.19.141H5.08c-.11 0-.14-.061-.11-.18L8.19 7.38c.03-.1.06-.21.1-.33.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.08 0 .12.03.13.08l3.65 10.3c.03.109 0 .16-.1.16zm3.4-.15c0 .11-.039.16-.129.16H16.01c-.1 0-.15-.061-.15-.16v-7.7c0-.1.041-.14.131-.14h1.98c.09 0 .129.05.129.14v7.7zm-.209-9.03c-.231.24-.571.37-.911.35-.33.01-.65-.12-.891-.35-.23-.25-.35-.58-.34-.92-.01-.34.12-.66.359-.89.242-.23.562-.35.892-.35.391 0 .689.12.91.35.22.24.34.56.33.89.01.34-.11.67-.349.92z"/></svg>Adobe Illustrator</li><li><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.25.3C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm11.31 5.13h2.03c.05-.01.09.03.1.07v9.54c0 .18.01.38.02.6.02.21.03.41.04.58 0 .07-.03.13-.1.16-.52.22-1.07.38-1.63.48-.5.09-1.02.14-1.54.14-.74.01-1.48-.14-2.15-.45-.63-.29-1.15-.77-1.51-1.36-.37-.61-.55-1.37-.55-2.28-.01-.74.18-1.47.55-2.11.38-.65.93-1.19 1.59-1.55.7-.39 1.54-.58 2.53-.58.05 0 .12 0 .21.01s.19.01.31.02V5.54c0-.07.03-.11.1-.11zm-8.93.86h1.95c.06-.01.12.03.13.1.01.01.01.02.01.03v10.26c0 .11-.05.16-.14.16H6.62c-.09 0-.13-.05-.13-.16V6.42c0-.09.05-.13.14-.13zm8.23 4.24c-.39 0-.78.08-1.13.26-.34.17-.63.42-.85.74-.22.32-.33.75-.33 1.27-.01.35.05.7.17 1.03.1.27.25.51.45.71.19.18.42.32.68.4.27.09.55.13.83.13.15 0 .29-.01.42-.02.13.01.25-.01.36-.05v-4.4c-.09-.02-.18-.04-.27-.05-.11-.01-.22-.02-.33-.02z"/></svg>Adobe InDesign</li><li><span class="lg mono" aria-hidden="true">Fr</span>Adobe Fresco</li><li><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626"/></svg>Blender</li><li><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.823 3.103c-.1 0-.213.006-.34.017-.511.044-1.25.18-1.802.329a6.269 6.269 0 0 0-1.15.42c-.231.112-.33.178-.354.273-.023.094.028.217.16.436s.346.533.535.961c.19.428.356.97.361 1.651.006.68-.149 1.5-.245 1.962-.096.462-.133.568-.227.618-.094.05-.245.044-.525-.021-.281-.065-.69-.187-1.1-.259-.41-.072-.819-.093-1.122-.038-.304.056-.504.189-.645.369-.14.18-.224.406-.282.75A6.957 6.957 0 0 0 0 11.687c.005.317.047.49.136.584.088.094.223.109.492.054s.672-.18 1.224-.215a6.302 6.302 0 0 1 1.94.202c.685.182 1.353.49 1.95.93.598.438 1.127 1.007 1.566 1.593.438.586.787 1.189 1.004 1.541.217.353.304.455.372.42.068-.035.117-.207.145-.417a3.141 3.141 0 0 0-.02-.848 7.467 7.467 0 0 0-.32-1.365 5.617 5.617 0 0 0-.495-1.018c-.146-.247-.241-.408-.245-.51-.004-.103.085-.148.51-.315.424-.167 1.185-.457 1.958-.808.772-.351 1.556-.764 2.042-1.106.486-.341.674-.61.724-.937.05-.326-.039-.71-.16-1.076a6.93 6.93 0 0 0-.529-1.193A13.696 13.696 0 0 0 11.28 5.6a9.187 9.187 0 0 0-1.1-1.236c-.282-.255-.421-.31-.51-.29-.09.02-.131.115-.168.47-.037.356-.07.973-.144 1.559a7.468 7.468 0 0 1-.432 1.773 12.543 12.543 0 0 1-.99 1.982c-.388.64-.803 1.212-1.054 1.462-.25.25-.336.18-.477.064l-.486-.4c-.15-.125-.253-.213-.273-.293-.02-.08.045-.15.27-.448.227-.299.615-.825.96-1.478a7.75 7.75 0 0 0 .796-2.282 10.1 10.1 0 0 0 .095-2.338c-.044-.564-.124-.77-.306-.896-.137-.095-.332-.146-.638-.146zm6.48 7.034h-.012c-.084.01-.192.112-.415.294a6.86 6.86 0 0 1-1.017.7c-.458.257-1.038.507-1.51.734-.47.226-.831.429-1.004.712-.172.283-.155.648.04.85.194.204.566.246.883.259.318.013.58-.002.826.087.246.09.475.285.764.516.288.23.637.498.925.561.289.063.518-.079.766-.202.249-.124.516-.23.888-.225.371.005.847.12 1.318.37.47.248.938.63 1.184.866.247.236.272.327.245.362-.028.036-.108.018-.304-.14-.196-.157-.508-.454-.917-.688-.41-.234-.916-.404-1.4-.391-.482.013-.94.21-1.23.55-.29.34-.412.822-.546 1.164-.133.341-.28.543-.47.617-.19.074-.424.02-.703-.099-.28-.12-.604-.307-.874-.442-.269-.136-.484-.22-.62-.353-.136-.132-.195-.31-.203-.571-.01-.26.032-.6.05-.853.02-.25.018-.413-.038-.56a1.079 1.079 0 0 0-.232-.35c-.07-.07-.099-.075-.113-.058-.014.017-.012.058.01.158.023.1.067.26.05.581-.019.321-.098.803-.16 1.17-.062.366-.107.618-.02.808.087.191.306.322.707.54.4.22.982.527 1.518.855.537.327 1.027.673 1.562 1.089.534.415 1.112.9 1.5 1.238.39.339.588.532.742.59.154.059.264-.018.307-.138.044-.12.023-.285-.014-.429a1.174 1.174 0 0 0-.24-.46 4.92 4.92 0 0 0-.68-.704c-.287-.243-.614-.463-.803-.614-.19-.151-.242-.233-.212-.259.03-.026.14.004.302.108.162.103.375.28.612.459.237.178.499.356.733.584.235.228.443.506.583.706.14.201.214.324.294.372.08.049.165.022.277-.05a3.03 3.03 0 0 0 .426-.355c.178-.169.398-.393.551-.633.154-.24.242-.496.299-.772.056-.276.08-.572.247-.862.167-.29.476-.574.994-1.025.518-.451 1.244-1.07 1.891-1.664.648-.595 1.216-1.165 1.696-1.802.479-.638.87-1.342 1.067-1.743.199-.4.205-.498.14-.526-.063-.027-.198.015-.61.313-.414.297-1.106.849-1.886 1.43-.781.58-1.65 1.19-2.336 1.569-.686.378-1.19.524-1.55.562-.361.037-.58-.034-.724-.11-.143-.077-.21-.158-.224-.241-.013-.084.03-.17.135-.275.106-.106.277-.232.447-.392.17-.16.338-.354.468-.556.13-.202.22-.411.261-.592.042-.181.034-.333-.04-.376-.074-.043-.215.023-.376.11-.162.086-.343.192-.593.3a2.683 2.683 0 0 1-.92.235 1.626 1.626 0 0 1-1.088-.313c-.343-.26-.635-.71-.866-1.147-.23-.438-.398-.865-.512-1.12-.108-.242-.168-.33-.246-.33zm-2.215 4.075a.422.422 0 0 0-.294.115c-.094.086-.145.2-.034.338.112.137.385.297.636.469.252.172.481.357.666.42.184.064.323.006.402-.096.08-.102.1-.247-.003-.404-.103-.157-.327-.325-.564-.481-.238-.157-.488-.302-.681-.346a.574.574 0 0 0-.128-.015zm.252.208c.025 0 .053.003.083.01.118.026.272.115.418.211.145.096.283.2.333.289.05.089.014.163-.048.216a.255.255 0 0 1-.247.053c-.1-.031-.216-.126-.36-.219-.145-.093-.319-.184-.387-.268-.068-.084-.031-.162.029-.218a.26.26 0 0 1 .18-.074zm4.778 3.728c.211-.008.42.06.602.24.183.178.34.467.383.732.042.265-.03.505-.125.692a1.58 1.58 0 0 1-.289.397c-.074.074-.109.095-.14.095h-.003c-.033-.001-.062-.023-.208-.171a7.39 7.39 0 0 1-.573-.642c-.165-.22-.232-.383-.263-.568-.032-.185-.027-.39.082-.536.109-.146.323-.23.534-.239zm.093 1.111a.258.258 0 0 0-.153.046c-.058.041-.105.113-.093.185.012.073.085.146.174.255.089.11.195.255.264.335.068.08.1.093.127.091.029-.002.054-.018.086-.048a.349.349 0 0 0 .094-.157.518.518 0 0 0 .002-.316.668.668 0 0 0-.218-.282.476.476 0 0 0-.283-.109z"/></svg>Rhino</li><li><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg>Figma</li><li><span class="lg mono" aria-hidden="true">Vz</span>Vizcom</li><li><span class="lg mono" aria-hidden="true">TD</span>TouchDesigner</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHEET 09 · CONTACT (cobalt) — put your email and links in place of "to come" -->
+<section class="sheet" id="contact" aria-labelledby="h-co">
+  <div class="bar"><span>Contact</span><span>Work with me</span><span>Email, LinkedIn, Behance</span><span>Sheet 09 / 09</span></div>
+  <div class="grid contact">
+    <h2 id="h-co">Open to internships and collaborations.</h2>
+    <div class="lines">
+      <div><span>Email</span><a class="mail" href="mailto:kashika.iyengar1@gmail.com">kashika.iyengar1@gmail.com</a></div>
+      <div><span>LinkedIn</span><a class="mail" href="https://www.linkedin.com/in/kashika-iyengar-02a76631a/" target="_blank" rel="noopener">linkedin.com/in/kashika-iyengar</a></div>
+      <div><span>Behance</span><a class="mail" href="https://www.behance.net/kashikaiyengar1" target="_blank" rel="noopener">behance.net/kashikaiyengar1</a></div>
+    </div>
+    <p class="note">I study product design at BITSDES. Email me about what you’re making and when you need it.</p>
+  </div>
+</section>
+
+<footer class="meta"><span>© 2026 Kashika Iyengar · Mumbai</span><a class="tlink" href="#top">Back to top</a></footer>
+
+<div class="review">Landing page draft<a href="index.html">All variations</a></div>
+
+<script>
+{
+  /* ---------------- 01 the truck ---------------- */
+  const PROJECTS = [
+    { n: '01', t: 'Inside Out', type: 'Product analysis', line: '28 screws stood between us and the answer.', img: 'assets/agaro-exploded.webp', pos: '50% 50%', alt: 'Exploded view of the Agaro Signify steamer', href: 'inside-out.html', marks: 'KI-01 · TEARDOWN<br>MODEL 33654' },
+    { n: '02', t: 'Steam, Redrawn', type: 'Handheld garment steamer', line: 'A steamer built around the hand: balanced, clear of the heat, controls under the thumb.', img: 'assets/steamer-cmf.webp', pos: '50% 50%', alt: 'My steamer in eight colourways, standing together', href: 'steam-redrawn.html', marks: 'KI-02 · CAD + CMF<br>PROTOTYPE', cobalt: true },
+    { n: '03', t: 'CLIPO', type: 'Ergonomics study', line: 'Twenty hands. Four ways the cutter lets them down.', img: 'assets/clipo-render.webp', pos: '50% 50%', alt: 'Render of CLIPO', href: 'clipo.html', marks: 'KI-03 · HAND DATA<br>UNDER ₹100' },
+    { n: '04', t: 'Ritual, Boxed', type: 'Pooja kit packaging', line: 'Nine items and a fold-out guide to every step.', img: 'assets/pooja-prototype.webp', pos: '50% 45%', alt: 'The finished pooja kit prototype laid out on grass, with its fold-out guide', href: 'ritual-boxed.html', marks: 'KI-04 · PACKAGING<br>9 ITEMS' },
+  ];
+  // stack positions in the 1200 × 460 drawing: two on the deck, two on top
+  const SLOTS = [
+    { x: 36,  y: 188, w: 412, h: 162 },   // 01 bottom rear
+    { x: 454, y: 188, w: 412, h: 162 },   // 02 bottom front
+    { x: 36,  y: 22,  w: 412, h: 162 },   // 03 top rear
+    { x: 454, y: 22,  w: 412, h: 162 },   // 04 top front
+  ];
+  const rig = document.getElementById('rig');
+  const info = document.getElementById('info');
+  const pct = (v, of) => (v / of * 100).toFixed(3) + '%';
+
+  const boxes = PROJECTS.map((p, i) => {
+    const s = SLOTS[i];
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'box' + (p.cobalt ? ' cobalt' : '');
+    b.style.cssText = `left:${pct(s.x, 1200)};top:${pct(s.y, 460)};width:${pct(s.w, 1200)};height:${pct(s.h, 460)}`;
+    b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('aria-controls', 'info');
+    b.setAttribute('aria-label', `Open container ${p.n}: ${p.t}, ${p.type}`);
+    b.innerHTML = `<span class="inside"><img src="${p.img}" alt="" style="object-position:${p.pos}"></span>
+      <span class="wall"><span class="no">${p.n}</span><span class="marks">${p.marks}</span><span class="name">${p.t}</span><span class="door"></span></span>`;
+    b.addEventListener('click', () => toggle(i));
+    rig.appendChild(b);
+    return b;
+  });
+
+  let openI = -1;
+  const touch = matchMedia('(hover: none)'), phone = matchMedia('(max-width: 900px), (hover: none) and (pointer: coarse)');
+  const idle = () => `<h3>Pick a container.</h3><p>${touch.matches ? 'Tap one to see the project inside.' : 'Each one holds a project. Open it to look inside.'}</p>`;
+  function show(i) {
+    const p = PROJECTS[i];
+    info.innerHTML = `<h3>${p.t}</h3><p>${p.line}</p>
+      <div class="row"><a class="tlink" href="${p.href}">Read the project</a><button type="button" id="close">Close container</button></div>`;
+    document.getElementById('close').addEventListener('click', () => { const b = boxes[openI]; toggle(openI); b.focus(); });
+  }
+  function toggle(i) {
+    const was = openI;
+    openI = (openI === i) ? -1 : i;
+    boxes.forEach((b, k) => { b.classList.toggle('open', k === openI); b.setAttribute('aria-expanded', k === openI); });
+    rig.classList.toggle('has-open', openI > -1);
+    if (openI > -1) show(openI); else info.innerHTML = idle();
+    if (openI > -1 && phone.matches && info.getBoundingClientRect().bottom > innerHeight)
+      info.scrollIntoView({ block: 'end', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  addEventListener('keydown', e => { if (e.key === 'Escape' && openI > -1) { const b = boxes[openI]; toggle(openI); b.focus(); } });
+  info.innerHTML = idle();
+  const pre = location.hash.match(/^#open-([1-4])$/); if (pre) toggle(+pre[1] - 1);
+
+  // drive in on load, then drive on as you scroll away
+  const wheels = [...rig.querySelectorAll('.wheel')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let introX = reduce.matches ? 0 : 1, t0 = performance.now();
+  function placeRig() {
+    const w = rig.clientWidth;
+    const intro = introX === 0 ? 0 : -(w + innerWidth * 0.2) * introX;
+    const drive = (reduce.matches || phone.matches) ? 0 : Math.min(scrollY, innerHeight) * 0.9;
+    const x = intro + drive;
+    rig.style.transform = `translateX(${x.toFixed(1)}px)`;
+    const r = 32 / 1200 * w;                                // wheel radius on screen
+    const deg = (x / (2 * Math.PI * r)) * 360;
+    wheels.forEach(g => g.style.transform = `rotate(${deg.toFixed(1)}deg)`);
+  }
+  function intro(now) {
+    const t = Math.min(1, (now - t0) / 1900);
+    if (introX === 0) return;
+    introX = t >= 1 ? 0 : Math.pow(1 - t, 3);               // 1 → 0, eases out
+    placeRig();
+    if (t < 1) requestAnimationFrame(intro);
+  }
+  if (!reduce.matches) requestAnimationFrame(intro); else placeRig();
+  setTimeout(() => { introX = 0; placeRig(); }, 2100);   // park it even if frames were skipped
+  addEventListener('scroll', () => requestAnimationFrame(placeRig), { passive: true });
+  addEventListener('resize', placeRig);
+}
+
+{
+  /* ---------------- 02 the exploded steamer (same as variation 4) ---------------- */
+  const PARTS = [
+    { id: 'pump',    box: [59.387, 57.117, 12.548, 14.593], dx: -235, dy: -250, z: -260, r: 14,  tag: ['Pump', '', 'r', 90, 45, 40] },
+    { id: 'tube',    box: [52.299, 32.297, 20.69, 16.268],  dx: -205, dy: 40,   z: -180, r: -10, tag: ['Steam tube', '', 'l', 3, 12, 36] },
+    { id: 'heater',  box: [16.954, 11.304, 38.41, 14.175],  dx: 10,   dy: 170,  z: 120,  r: -5,  tag: ['Heating block', '', 'r', 92, 62, 50] },
+    { id: 'grip',    box: [56.034, 29.187, 22.893, 29.785], dx: -95,  dy: -45,  z: -120, r: 5 },
+    { id: 'tank',    box: [28.448, 78.469, 28.927, 21.531], dx: 0,    dy: -105, z: 60,   r: 4,   tag: ['Water tank', 'Frosted, so you can see the level', 'r', 92, 45, 40] },
+    { id: 'body',    box: [29.215, 35.167, 28.065, 43.301], dx: 0,    dy: -15,  z: -40,  r: -2,  tag: ['Body', 'Grainy black ABS', 'l', 8, 55, 46] },
+    { id: 'housing', box: [10.345, 19.737, 56.226, 16.986], dx: 0,    dy: 0,    z: 40,   r: -2 },
+    { id: 'plate',   box: [0, 22.967, 27.395, 16.986],      dx: 108,  dy: -45,  z: 320,  r: -12, tag: ['Nozzle plate', '', 'l', 6, 30, 22] },
+    { id: 'trigger', box: [66.571, 21.053, 13.027, 13.098], dx: -165, dy: 110,  z: 260,  r: 16,  tag: ['Thumb controls', 'Right under your thumb', 'r', 70, 18, 110] },
+    { id: 'frame',   box: [68.582, 11.423, 31.418, 37.261], dx: -260, dy: 135,  z: 200,  r: 8,   tag: ['Handle shell', '', 'r', 62, 78, 40] },
+    { id: 'lid',     box: [10.153, 0, 50.67, 11.005],       dx: 0,    dy: 262,  z: 240,  r: -6,  tag: ['Top shell', '', 'l', 12, 40, 40] },
+  ];
+  const model = document.getElementById('model');
+  const floor = document.getElementById('floor');
+  const els = PARTS.map((p, i) => {
+    const d = document.createElement('div');
+    d.className = 'part';
+    d.style.cssText = `left:${p.box[0]}%;top:${p.box[1]}%;width:${p.box[2]}%;height:${p.box[3]}%;z-index:${i + 1}`;
+    let tag = '';
+    if (p.tag) { const [t, s, side, x, y, w] = p.tag; tag = `<div class="tag ${side}" data-id="${p.id}" style="left:${x}%;top:${y}%;--w:${w}px"><i></i><span>${t}${s ? `<em>${s}</em>` : ''}</span></div>`; }
+    d.innerHTML = `<img src="assets/parts/${p.id}.png" alt="" draggable="false" loading="lazy">${tag}`;
+    model.appendChild(d);
+    return { p, el: d, tag: d.querySelector('.tag') };
+  });
+  const track = document.getElementById('track');
+  const bigtype = document.getElementById('bigtype');
+  const chapters = [...track.querySelectorAll('.ch')];
+  const bar = document.getElementById('bar');
+  const steps = [...document.querySelectorAll('#steps span')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const narrow = matchMedia('(max-width: 900px)');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const seg = (v, a, b) => clamp((v - a) / (b - a));
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  let target = 0, cur = 0;
+  function measure() {
+    if (reduce.matches) { target = 1; return; }
+    const fix = location.hash.match(/^#p(\d{2,3})$/); if (fix) { target = +fix[1] / 100; return; }
+    const r = track.getBoundingClientRect();
+    target = clamp(-r.top / (r.height - innerHeight));
+  }
+  function render(p) {
+    const H = model.clientHeight, k = H / 1672, small = narrow.matches;
+    const open = ease(seg(p, 0.1, 0.48)), deep = ease(seg(p, 0.3, 0.75)), turn = ease(seg(p, 0.12, 1)), drift = ease(seg(p, 0.6, 1));
+    const ry = lerp(-14, 20, turn), rx = lerp(6, -5, turn);
+    const sc = lerp(0.86, 1, ease(seg(p, 0, 0.3))) * lerp(1, small ? 0.82 : 0.8, drift);
+    const my = lerp(6, 0, ease(seg(p, 0, 0.3)));
+    model.style.transform = `translate(-50%, ${-50 + my}%) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${lerp(-3, 0, open)}deg) scale(${sc})`;
+    for (const { p: q, el, tag } of els) {
+      let x = q.dx * k * (1 - open), y = q.dy * k * (1 - open);
+      const cx = (q.box[0] + q.box[2] / 2 - 50) / 100, cy = (q.box[1] + q.box[3] / 2 - 45) / 100;
+      x += cx * H * 0.35 * drift;
+      y += cy * H * (cy > 0 ? 0.12 : 0.3) * drift;
+      const z = q.z * (small ? 0.6 : 1) * deep;
+      const rot = q.r * (deep * 0.5 + drift * 0.7);
+      el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotate(${rot.toFixed(2)}deg)`;
+      el.style.filter = q.z < 0 ? `brightness(${(1 + (-q.z / 260) * 0.12 * deep).toFixed(3)}) contrast(${(1 - (-q.z / 260) * 0.15 * deep).toFixed(3)})` : '';
+      if (tag) tag.style.rotate = `${(-rot).toFixed(2)}deg`;
+    }
+    floor.style.opacity = (1 - open).toFixed(3);
+    els.filter(e => e.tag).forEach((e, i) => e.tag.classList.toggle('on', p > 0.58 + i * 0.022 && p < 0.97));
+    bigtype.style.transform = `translate(${lerp(6, -58, p)}vw, -50%)`;
+    chapters.forEach(c => {
+      const a = +c.dataset.in, b = +c.dataset.out;
+      const inT = a < 0 ? 1 : seg(p, a, a + 0.06), outT = seg(p, b - 0.06, b);
+      const o = Math.min(inT, 1 - outT);
+      const ty = lerp(70, 0, ease(inT)) + lerp(0, -90, ease(outT));
+      c.style.opacity = o.toFixed(3);
+      c.style.transform = small ? `translateY(${ty.toFixed(1)}px)` : `translateY(calc(-50% + ${ty.toFixed(1)}px))`;
+      c.classList.toggle('live', o > 0.5);
+    });
+    bar.style.setProperty('--p', p);
+    const st = p < 0.1 ? 0 : p < 0.58 ? 1 : 2;
+    steps.forEach((s, i) => s.classList.toggle('on', i === st));
+  }
+  let running = false;
+  function frame() {
+    cur += (target - cur) * (reduce.matches ? 1 : 0.1);
+    if (Math.abs(target - cur) < 0.0004) cur = target;
+    render(cur);
+    if (cur !== target) requestAnimationFrame(frame); else running = false;
+  }
+  const kick = () => { measure(); if (!running) { running = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', kick);
+  measure(); cur = target; render(cur);
+}
+</script>
+<script>
+/* Object matrix, the loupe on project spreads, the CLIPO scan and the counters.
+   Reduced motion keeps every control but drops the movement. */
+{
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const pad = n => String(n).padStart(2, '0');
+
+  /* ---------- object matrix ---------- */
+  const mx = document.querySelector('.matrix');
+  if (mx) {
+    const objs = [...mx.querySelectorAll('.obj')];
+    const X = mx.querySelector('.mx-x'), Y = mx.querySelector('.mx-y'), R = mx.querySelector('.mx-read');
+    const btns = [...document.querySelectorAll('.mx-filter button')];
+    let chosen = 'all';
+    const show = f => { mx.dataset.f = f; };
+    btns.forEach(b => {
+      b.addEventListener('click', () => {
+        chosen = b.dataset.f;
+        btns.forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+        show(chosen);
+      });
+      b.addEventListener('mouseenter', () => show(b.dataset.f));
+      b.addEventListener('mouseleave', () => show(chosen));
+    });
+
+    let px = -1e4, py = -1e4, on = false, raf = 0, box, centres = [];
+    const state = objs.map(() => ({ x: 0, y: 0, t: 0 }));
+    const measure = () => {
+      box = mx.getBoundingClientRect();
+      centres = objs.map(o => { const r = o.getBoundingClientRect(); return [r.left + r.width / 2 - box.left - parseFloat(o.style.getPropertyValue('--dx') || 0), r.top + r.height / 2 - box.top - parseFloat(o.style.getPropertyValue('--dy') || 0)]; });
+    };
+    const tick = () => {
+      raf = 0;
+      const cols = +getComputedStyle(mx.closest('#matrix')).getPropertyValue('--cols') || 12;
+      const cell = box.width / cols;
+      const reach = cell * 1.6;
+      let moving = false;
+      objs.forEach((o, i) => {
+        const s = state[i];
+        let tx = 0, ty = 0, tt = 0;
+        if (on && !still.matches && !o.matches(':hover')) {
+          const dx = centres[i][0] - px, dy = centres[i][1] - py, d = Math.hypot(dx, dy);
+          if (d < reach && d > 1) {
+            const k = (1 - d / reach) ** 2;
+            tx = dx / d * k * cell * .38; ty = dy / d * k * cell * .38; tt = (dx > 0 ? 1 : -1) * k * 10;
+          }
+        }
+        s.x += (tx - s.x) * .16; s.y += (ty - s.y) * .16; s.t += (tt - s.t) * .16;
+        if (Math.abs(tx - s.x) + Math.abs(ty - s.y) + Math.abs(tt - s.t) > .05) moving = true;
+        o.style.setProperty('--dx', s.x.toFixed(2) + 'px');
+        o.style.setProperty('--dy', s.y.toFixed(2) + 'px');
+        o.style.setProperty('--tw', s.t.toFixed(2) + 'deg');
+      });
+      if (moving) raf = requestAnimationFrame(tick);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    mx.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; measure(); on = true; mx.classList.add('live'); });
+    mx.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      if (!box) measure();
+      px = e.clientX - box.left; py = e.clientY - box.top;
+      const cols = +getComputedStyle(mx.closest('#matrix')).getPropertyValue('--cols') || 12;
+      const cell = box.width / cols;
+      X.style.transform = `translateY(${py}px)`; Y.style.transform = `translateX(${px}px)`;
+      R.textContent = `C ${pad(Math.min(cols, Math.floor(px / cell) + 1))} · R ${pad(Math.max(1, Math.floor((py + cell * .4) / cell)))}`;
+      R.style.transform = `translate(${px + 10}px, ${py + 8}px)`;
+      kick();
+    });
+    mx.addEventListener('pointerleave', () => { on = false; mx.classList.remove('live'); kick(); });
+    addEventListener('scroll', () => { box = null; }, { passive: true });
+    addEventListener('resize', () => { box = null; });
+  }
+
+  /* ---------- the loupe: the one cursor effect on the project spreads ---------- */
+  if (fine.matches) {
+    document.querySelectorAll('[data-loupe]').forEach(fig => {
+      const img = fig.querySelector('img');
+      const Z = 2.4, L = 180;
+      const lp = document.createElement('div');
+      lp.className = 'loupe'; lp.setAttribute('aria-hidden', 'true'); lp.innerHTML = '<span><i>2.4×</i></span>';
+      fig.appendChild(lp);
+      fig.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        const r = img.getBoundingClientRect(), f = fig.getBoundingClientRect();
+        const nw = img.naturalWidth, nh = img.naturalHeight;
+        if (!nw) return;
+        const fit = getComputedStyle(img).objectFit;
+        const sc = fit === 'contain' ? Math.min(r.width / nw, r.height / nh) : Math.max(r.width / nw, r.height / nh);
+        const ox = (r.width - nw * sc) / 2, oy = (r.height - nh * sc) / 2;
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        if (x < 0 || y < 0 || x > r.width || y > r.height) { fig.classList.remove('zoom'); return; }
+        lp.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
+        lp.style.backgroundSize = `${nw * sc * Z}px ${nh * sc * Z}px`;
+        lp.style.backgroundPosition = `${L / 2 - (x - ox) * Z}px ${L / 2 - (y - oy) * Z}px`;
+        lp.style.left = (e.clientX - f.left - L / 2) + 'px'; lp.style.top = (e.clientY - f.top - L / 2) + 'px';
+        fig.classList.add('zoom');
+      });
+      fig.addEventListener('pointerleave', () => fig.classList.remove('zoom'));
+    });
+  }
+
+  /* ---------- the scan: render <-> blueprint ---------- */
+  document.querySelectorAll('[data-scan]').forEach(sc => {
+    const range = sc.querySelector('.sc-range');
+    let touched = false, x = 46, t0 = 0, vis = false, raf = 0;
+    const set = v => { x = Math.max(0, Math.min(100, v)); sc.style.setProperty('--x', x + '%'); range.value = Math.round(x); };
+    const fromEvent = e => { const r = sc.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
+    const stop = () => { touched = true; };
+    sc.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) { stop(); fromEvent(e); } });
+    sc.addEventListener('pointerdown', e => { stop(); fromEvent(e); });
+    range.addEventListener('input', () => { stop(); set(+range.value); });
+    /* until someone touches it, the scan line sweeps slowly by itself */
+    const sweep = t => {
+      raf = 0;
+      if (touched || !vis || still.matches) return;
+      if (!t0) t0 = t;
+      set(50 + 38 * Math.sin((t - t0) / 1900));
+      raf = requestAnimationFrame(sweep);
+    };
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(sweep); }, { threshold: .3 }).observe(sc);
+  });
+
+  /* ---------- numbers count up once ---------- */
+  const counts = document.querySelectorAll('[data-count]');
+  if (counts.length && !still.matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      const el = en.target, to = +el.textContent, t0 = performance.now();
+      const step = t => { const k = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(to * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }), { threshold: .6 });
+    counts.forEach(c => io.observe(c));
+  }
+}
+</script>
+<script>
+/* archive galleries: each .arch-open button opens the dialog named in data-gal */
+(() => {
+  let last = null;
+  document.querySelectorAll('.arch-open').forEach(btn => btn.addEventListener('click', () => {
+    const d = document.getElementById(btn.dataset.gal); if (!d) return;
+    last = btn; document.documentElement.classList.add('gal-lock'); d.showModal();
+    d.querySelector('.gal-in').scrollTop = 0; d.querySelector('.gal-x').focus();
+  }));
+  document.querySelectorAll('dialog.gal').forEach(d => {
+    d.querySelector('.gal-x').addEventListener('click', () => d.close());
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+    d.addEventListener('close', () => { document.documentElement.classList.remove('gal-lock'); if (last) last.focus(); });
+  });
+})();
+</script>
+</body>
+</html>

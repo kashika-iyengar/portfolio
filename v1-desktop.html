@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kashika Iyengar — Industrial designer · V1 Desktop</title>
+<meta name="claude:search" content="Five hero section design variations for an industrial designer portfolio website. Each page shows a different opening layout: a draggable desktop of project windows, a Swiss grid with a project index, an interactive sentence, a scroll-driven exploded product view and an auto-advancing story slider. Warm off-white ground, charcoal type, cobalt accents and real product photography.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* Variation 1 — the portfolio as one desktop. Windows are draggable; the grid stays underneath. */
+  .hero { position: relative; height: max(760px, calc(100svh - 61px)); overflow: hidden; }
+  .desk-grid {
+    position: absolute; inset: 0 var(--m); pointer-events: none;
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--g);
+  }
+  .desk-grid i { border-left: 1px solid rgba(32,32,32,.05); }
+  .desk-grid i:last-child { border-right: 1px solid rgba(32,32,32,.05); }
+
+  .win {
+    position: absolute;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    box-shadow: 6px 6px 0 rgba(32,32,32,.06);
+    transition: box-shadow .25s var(--ease);
+  }
+  .win.lift { box-shadow: 10px 12px 0 rgba(32,32,32,.08); }
+  .bar {
+    display: flex; justify-content: space-between; gap: 12px;
+    padding: 7px 10px 6px; border-bottom: 1px solid var(--ink);
+    font: 400 11px/1.2 var(--body); cursor: grab; user-select: none; touch-action: none;
+  }
+  .bar:active { cursor: grabbing; }
+  .bar .meta { font-size: 11px; line-height: 1.2; }
+  .win img, .win .ph { width: 100%; object-fit: cover; }
+  .win a.open { text-decoration: none; display: block; }
+  .win a.open:hover .bar span:first-child { color: var(--cobalt); }
+
+  /* readme */
+  .readme { left: var(--m); top: 7%; width: min(500px, 36vw); }
+  .readme .doc { padding: 26px 26px 24px; }
+  .readme h1 {
+    font: 500 clamp(36px, 3.7vw, 56px)/0.98 var(--head);
+    letter-spacing: -0.035em; margin: 0 0 22px;
+  }
+  .readme p { margin: 0 0 22px; max-width: 36ch; }
+  .readme .row { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--rule); padding-top: 14px; }
+  .readme .row a { color: var(--cobalt); font-weight: 500; }
+
+  .w-agaro   { left: 42%; top: 5%;  width: 19vw; }
+  .w-agaro img { aspect-ratio: 3/4; }
+  .w-steamer { left: 63.5%; top: 12%; width: 20vw; }
+  .w-steamer img { aspect-ratio: 3/4; object-position: 20% 50%; }
+  .w-clipo   { left: 34%; top: 60%; width: 27vw; }
+  .w-clipo img { aspect-ratio: 2.16/1; }
+  .w-pooja   { left: 64%; top: 63%; width: 24vw; }
+  .w-pooja img { aspect-ratio: 16/9; }
+  .w-portrait { left: calc(var(--m) + 30px); top: 57%; width: 12vw; }
+  .w-portrait .ph { aspect-ratio: 4/5; background: var(--ph); display: grid; place-items: end start; padding: 8px; }
+
+  .icons {
+    position: absolute; right: var(--m); top: 6%;
+    display: grid; gap: 22px; justify-items: center; width: 84px;
+    margin: 0; padding: 0; list-style: none;
+  }
+  .icons li { text-align: center; font: 400 11px/1.3 var(--body); }
+  .icons svg { display: block; margin: 0 auto 6px; }
+
+  .hint { position: absolute; left: var(--m); bottom: 18px; }
+
+  @media (max-width: 960px) {
+    .hero { height: auto; overflow: visible; padding: 24px var(--m) 48px; display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+    .desk-grid, .icons, .hint { display: none; }
+    .win { position: static; width: auto !important; box-shadow: none; }
+    .readme { grid-column: 1 / -1; width: auto; }
+    .w-clipo, .w-pooja { grid-column: 1 / -1; }
+    .w-portrait { display: none; }
+    .bar { cursor: default; }
+  }
+  @media (max-width: 640px) { #clock { display: none; } }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#">Kashika Iyengar<span>Industrial designer, Mumbai</span></a>
+  <ul>
+    <li><a href="#work" aria-current="page">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li class="meta num" id="clock" aria-label="Local time in Mumbai">Mumbai --:--</li>
+  </ul>
+</nav>
+
+<main class="hero" id="desk">
+  <div class="desk-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <section class="win readme" data-drag style="z-index:6">
+    <div class="bar"><span>readme.txt</span><span class="meta">Edited today</span></div>
+    <div class="doc">
+      <h1>I take everyday objects apart.</h1>
+      <p>Industrial designer in Mumbai. I measure products, test them with people and rebuild them in CAD until every seam has a reason.</p>
+      <div class="row">
+        <span class="meta">B.Des Product Design, BITSDES</span>
+        <a class="tlink" href="#work">Open the work</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="win w-agaro" data-drag style="z-index:3">
+    <a class="open" href="#agaro">
+      <div class="bar"><span>01 Inside Out</span><span class="meta">Product analysis</span></div>
+      <img src="assets/agaro.jpg" alt="Agaro Signify handheld garment steamer on a navy background, the subject of a full teardown" draggable="false">
+    </a>
+  </section>
+
+  <section class="win w-steamer" data-drag style="z-index:4">
+    <a class="open" href="#steamer">
+      <div class="bar"><span>02 Steam, Redrawn</span><span class="meta">Garment steamer</span></div>
+      <img src="assets/steamer-render.jpg" alt="Render of my redesigned garment steamer in grainy black with a frosted blue water tank" draggable="false">
+    </a>
+  </section>
+
+  <section class="win w-clipo" data-drag style="z-index:5">
+    <a class="open" href="#clipo">
+      <div class="bar"><span>03 CLIPO</span><span class="meta">Ergonomics study</span></div>
+      <img src="assets/clipo.jpg" alt="Steel nail cutter on black, studied for grip and lever ergonomics" draggable="false">
+    </a>
+  </section>
+
+  <section class="win w-pooja" data-drag style="z-index:2">
+    <a class="open" href="#pooja">
+      <div class="bar"><span>04 Ritual, Boxed</span><span class="meta">Packaging</span></div>
+      <img src="assets/pooja.jpg" alt="Illustrated scalloped kraft box for a Ganesh Chaturthi pooja kit" draggable="false">
+    </a>
+  </section>
+
+  <section class="win w-portrait" data-drag style="z-index:1">
+    <div class="bar"><span>portrait.jpg</span></div>
+    <div class="ph"><span class="meta">Portrait to come</span></div>
+  </section>
+
+  <ul class="icons" aria-label="Also in the archive">
+    <li><svg width="34" height="28" viewBox="0 0 34 28" fill="none" stroke="#202020"><path d="M.5 3.5h12l3 3h18v21H.5z"/></svg>Insect chess</li>
+    <li><svg width="34" height="28" viewBox="0 0 34 28" fill="none" stroke="#202020"><path d="M.5 3.5h12l3 3h18v21H.5z"/></svg>Bandhani catalogue</li>
+    <li><svg width="34" height="28" viewBox="0 0 34 28" fill="none" stroke="#202020"><path d="M.5 3.5h12l3 3h18v21H.5z"/></svg>Teapot</li>
+    <li><svg width="34" height="28" viewBox="0 0 34 28" fill="none" stroke="#202020"><path d="M.5 3.5h12l3 3h18v21H.5z"/></svg>Office chair</li>
+    <li><svg width="34" height="28" viewBox="0 0 34 28" fill="none" stroke="#202020"><path d="M.5 3.5h12l3 3h18v21H.5z"/></svg>Apparel</li>
+  </ul>
+
+  <p class="hint meta">Drag any window by its title bar.</p>
+</main>
+
+<div class="review">Variation 1 of 5 · Desktop<a href="index.html">All</a><a href="v2-swiss.html">Next</a></div>
+
+<script>
+  // Mumbai clock
+  const clock = document.getElementById('clock');
+  const tick = () => clock.textContent = 'Mumbai ' + new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }).format(new Date());
+  tick(); setInterval(tick, 15000);
+
+  // Drag windows by their title bars (desktop widths only)
+  const desk = document.getElementById('desk');
+  let z = 10;
+  const wide = matchMedia('(min-width: 961px)');
+  document.querySelectorAll('[data-drag]').forEach(win => {
+    const bar = win.querySelector('.bar');
+    win.addEventListener('pointerdown', () => { if (wide.matches) win.style.zIndex = ++z; });
+    bar.addEventListener('pointerdown', e => {
+      if (!wide.matches) return;
+      e.preventDefault();
+      const d = desk.getBoundingClientRect(), r = win.getBoundingClientRect();
+      const ox = e.clientX - r.left, oy = e.clientY - r.top;
+      let moved = false;
+      win.classList.add('lift');
+      bar.setPointerCapture(e.pointerId);
+      const move = ev => {
+        moved = true;
+        const x = Math.min(Math.max(ev.clientX - d.left - ox, 0), d.width - r.width);
+        const y = Math.min(Math.max(ev.clientY - d.top - oy, 0), d.height - 40);
+        win.style.left = x + 'px'; win.style.top = y + 'px';
+      };
+      const up = () => {
+        win.classList.remove('lift');
+        bar.removeEventListener('pointermove', move);
+        if (moved) { const a = win.querySelector('a.open'); if (a) a.addEventListener('click', ev => ev.preventDefault(), { once: true }); }
+      };
+      bar.addEventListener('pointermove', move);
+      bar.addEventListener('pointerup', up, { once: true });
+    });
+  });
+</script>
+</body>
+</html>
