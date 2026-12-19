@@ -230,3 +230,11 @@ body.t-blueprint {
 .reflect .item b.k { color: var(--grey); font-size: 12px; margin-bottom: 14px; }
 @media (max-width: 760px) { .tl ol { grid-auto-columns: 58%; margin-right: calc(-1 * var(--m)); padding-right: var(--m); } }
 @media (prefers-reduced-motion: reduce) { .tl-ph { transition: none; } }
+
+/* ---------- no divider lines anywhere (the timeline keeps its line: it is the timeline) ---------- */
+.nav { border-bottom: 0; }
+.facts, .facts div, .stats, .ch, .breath, .next, footer, .list, .list li, .tbl th, .tbl td { border-top: 0; border-bottom: 0; }
+.motion .ch.rv::before { display: none; }
+.list li { padding: 7px 0; }
+.tbl td { padding: 6px 0; }
+.stats { padding-top: 8px; }

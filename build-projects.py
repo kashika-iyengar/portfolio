@@ -29,7 +29,7 @@ HEAD = """<!DOCTYPE html>
 <nav class="nav" aria-label="Main">
   <a class="brand" href="index.html">Kashika Iyengar<span>Industrial designer, Mumbai</span></a>
   <ul>
-    <li><a href="index.html#work">Work</a></li>
+    <li><a href="index.html#matrix">Work</a></li>
     <li><a href="index.html#about">About</a></li>
     <li><a href="index.html#contact">Contact</a></li>
   </ul>
