@@ -163,7 +163,10 @@
 
   /* ---------------- 5b  breather: in, out, then the star becomes the next section ---------------- */
   const breath = $('#akBreath');
-  if (breath && motion) {
+  if (breath && motion && phone) {
+    // phones: no scroll-tied scene, the star just breathes while it is on screen
+    new IntersectionObserver(([e]) => breath.classList.toggle('live', e.isIntersecting), { threshold: .25 }).observe(breath);
+  } else if (breath && motion) {
     const bstar = $('.ak-bstar', breath), bin = $('.ak-bt .in', breath), bout = $('.ak-bt .out', breath), bs = $('.ak-bs', breath);
     // how far the star must grow to cover the whole screen (its inner points must pass the corners)
     const cover = () => {

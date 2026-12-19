@@ -89,8 +89,8 @@ h1:hover .ak-dot .lotus { opacity: 1; scale: 1; }
 
 /* breather · between the last project and the pattern */
 .ak-breath { position: relative; background: var(--paper); }
-.ak-motion .ak-breath { height: 260vh; }
-.ak-breath-stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+.ak-motion .ak-breath { height: 230vh; }
+.ak-breath-stage { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
 .ak-bwrap { position: relative; width: 22vmin; height: 22vmin; flex: none; }
 .ak-bstar { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--indigo); will-change: transform; }
 .ak-bt { position: relative; z-index: 1; margin: 13vmin 0 0; display: grid; text-align: center; font: 500 clamp(40px, 6vw, 96px)/1 var(--head); letter-spacing: -.05em; color: var(--ink); }
@@ -150,6 +150,12 @@ footer { align-items: center; }
 
 /* ---------- phones ---------- */
 @media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  /* breather on phones: one screen, the star breathes on its own while it is in view */
+  .ak-motion .ak-breath { height: auto; }
+  .ak-breath-stage { position: relative; height: auto; min-height: 78svh; padding-block: 56px; }
+  .ak-breath.live .ak-bstar { animation: akBreathe 7s ease-in-out infinite; }
+  .ak-breath.live .ak-bt .in { animation: akIn 7s ease-in-out infinite; }
+  .ak-breath.live .ak-bt .out { animation: akOut 7s ease-in-out infinite; }
   .ak-no { display: none; }
   .ak-band { height: 36px; padding-block: 4px; }
   .ak-band i { width: 26px; height: 26px; }
@@ -165,3 +171,7 @@ footer { align-items: center; }
 @media (prefers-reduced-motion: reduce) {
   .ak-grid i b, .ak-grid i u, .ak-dot .lotus, .ak-dot > span { transition: none; }
 }
+
+@keyframes akBreathe { 0% { transform: scale(1) rotate(0); } 50% { transform: scale(1.6) rotate(45deg); } 100% { transform: scale(1) rotate(90deg); } }
+@keyframes akIn  { 0%, 42% { opacity: 1; } 50%, 92% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes akOut { 0%, 42% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
