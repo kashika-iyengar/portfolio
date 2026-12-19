@@ -27,11 +27,11 @@ HEAD = """<!DOCTYPE html>
 </head>
 <body id="top" class="{theme}">
 <nav class="nav" aria-label="Main">
-  <a class="brand" href="landing.html">Kashika Iyengar<span>Industrial designer, Mumbai</span></a>
+  <a class="brand" href="index.html">Kashika Iyengar<span>Industrial designer, Mumbai</span></a>
   <ul>
-    <li><a href="landing.html#work">Work</a></li>
-    <li><a href="landing.html#about">About</a></li>
-    <li><a href="landing.html#contact">Contact</a></li>
+    <li><a href="index.html#work">Work</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
   </ul>
 </nav>
 <main>
@@ -39,7 +39,6 @@ HEAD = """<!DOCTYPE html>
 
 FOOT = r"""</main>
 <footer class="meta"><span>© 2026 Kashika Iyengar · Mumbai</span><a class="tlink" href="#top">Back to top</a></footer>
-<div class="review">Draft project page<a href="landing.html">Landing page</a></div>
 <div class="progress" aria-hidden="true"></div>
 <script>
 /* Motion on project pages. Everything is skipped when the reader asks for reduced motion. */

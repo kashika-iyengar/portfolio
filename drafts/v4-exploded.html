@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Five hero section design variations for an industrial designer portfolio website. Each page shows a different opening layout: a draggable desktop of project windows, a Swiss grid with a project index, an interactive sentence, a scroll-driven exploded product view and an auto-advancing story slider. Warm off-white ground, charcoal type, cobalt accents and real product photography.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="../shared.css">
 <style>
   /* Variation 4 — the steamer starts closed, then opens up in real 3D depth as you scroll.
      Eleven parts sit on different Z planes; the camera turns, so near parts slide past far ones. */
@@ -178,7 +178,7 @@
       const [t, s, side, x, y, w] = p.tag;
       tag = `<div class="tag ${side}" data-id="${p.id}" style="left:${x}%;top:${y}%;--w:${w}px"><i></i><span>${t}${s ? `<em>${s}</em>` : ''}</span></div>`;
     }
-    d.innerHTML = `<img src="assets/parts/${p.id}.png" alt="" draggable="false">${tag}`;
+    d.innerHTML = `<img src="../assets/parts/${p.id}.png" alt="" draggable="false">${tag}`;
     model.appendChild(d);
     return { p, el: d, tag: d.querySelector('.tag') };
   });

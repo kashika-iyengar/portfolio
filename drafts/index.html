@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kashika Iyengar — Hero section, five variations</title>
+<meta name="claude:search" content="Five hero section design variations for an industrial designer portfolio website. Each page shows a different opening layout: a draggable desktop of project windows, a Swiss grid with a project index, an interactive sentence, a scroll-driven exploded product view and an auto-advancing story slider. Warm off-white ground, charcoal type, cobalt accents and real product photography.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<style>
+  main { padding: clamp(40px, 7vh, 88px) var(--m) var(--m); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); }
+  h1 { grid-column: 1 / 8; font: 500 clamp(36px, 4.4vw, 68px)/0.98 var(--head); letter-spacing: -0.035em; margin: 0 0 18px; }
+  .lede { grid-column: 1 / 6; margin: 0 0 56px; color: var(--grey); }
+  ol { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  li a {
+    display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); align-items: baseline;
+    padding: 22px 0 20px; border-bottom: 1px solid var(--rule); text-decoration: none;
+  }
+  .n { grid-column: 1 / 2; font-size: 12px; color: var(--grey); }
+  .t { grid-column: 2 / 6; font: 500 clamp(22px, 2vw, 30px)/1.1 var(--head); letter-spacing: -0.02em; transition: color .2s; }
+  .r { grid-column: 6 / 9; font-size: 13px; }
+  .r em { font-style: normal; color: var(--grey); display: block; }
+  .h { grid-column: 9 / 13; font-size: 13px; color: var(--grey); }
+  li a:hover .t, li a:focus-visible .t { color: var(--cobalt); }
+  .notes { grid-column: 1 / 7; margin-top: 48px; }
+  .notes p { margin: 0 0 8px; }
+  @media (max-width: 800px) {
+    li a { grid-template-columns: 32px 1fr; row-gap: 6px; }
+    .n { grid-column: 1; } .t, .r, .h { grid-column: 2; }
+    .notes, .lede, h1 { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="index.html">Kashika Iyengar<span>Hero section study</span></a>
+  <ul><li class="meta">5 variations</li></ul>
+</nav>
+<main>
+  <h1>Hero section, five directions.</h1>
+  <p class="lede">One variation for each note on the moodboard. All share the same colours, type, nav and project images.</p>
+  <p style="grid-column:1/-1;margin:0 0 40px"><a class="tlink" href="../index.html" style="font:500 clamp(22px,2vw,30px)/1.1 var(--head);color:var(--cobalt)">Open the landing page draft</a> <span class="meta">&nbsp;Truck hero, exploded steamer, work, process, numbers, archive, about, contact</span></p>
+  <ol>
+    <li><a href="v1-desktop.html"><span class="n num">01</span><span class="t">Desktop</span><span class="r">“Projects and about me in one cohesive environment, like a desktop.”<em>Ref: Martin Smith, Folio OS</em></span><span class="h">Draggable project windows on a 12-column desk. Live Mumbai clock in the nav.</span></a></li>
+    <li><a href="v2-swiss.html"><span class="n num">02</span><span class="t">Swiss grid</span><span class="r">“Swiss layout and negative/positive space balance.”<em>Ref: Liam Cole, Stravix</em></span><span class="h">Large asymmetric headline, numbered project index. Hovering a row swaps the single image.</span></a></li>
+    <li><a href="v3-interactive.html"><span class="n num">03</span><span class="t">Interactive sentence</span><span class="r">“Start the website with interaction with the user.”<em>Ref: Era, illustrator</em></span><span class="h">The intro sentence is the menu. Point at a phrase and the project follows the cursor.</span></a></li>
+    <li><a href="v4-exploded.html"><span class="n num">04</span><span class="t">Exploded view</span><span class="r">“3D motion and exploded view; the landing object narrates the project.”<em>Ref: 3D website design, Pinterest</em></span><span class="h">Scrolling pulls the steamer CAD model apart; parts get labelled as they separate.</span></a></li>
+    <li><a href="v5-story.html"><span class="n num">05</span><span class="t">Story</span><span class="r">“Motion, storytelling and negative/positive space.”<em>Ref: mushroom landing page, Pinterest</em></span><span class="h">Four projects as four one-line stories, taken from the portfolio. Auto-advances, with pause.</span></a></li>
+  </ol>
+  <div class="notes meta">
+    <p>The CLIPO and Pooja kit images carry an AI-generator mark in the bottom-right corner. Replace them with clean exports before going live.</p>
+    <p>The portrait in Variation 1 is a placeholder.</p>
+  </div>
+</main>
+</body>
+</html>
