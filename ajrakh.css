@@ -1,0 +1,167 @@
+/* =====================================================================
+   AJRAKH — a layer on top of the home page and the project pages.
+   Ajrakh is the graphic system (borders, numbers, progress, the field).
+   Jaali is the spatial device (screen between pages, portrait reveal).
+   Product sections keep their own colour and stay clean.
+   ===================================================================== */
+:root {
+  --paper: #F1EADB;          /* warm ivory */
+  --ivory: #F1EADB;
+  --indigo: #26335F;         /* ajrakh indigo */
+  --madder: #8E3B23;         /* deep rust, ajrakh madder red */
+  --vermilion: #C4492F;
+  --leaf: #4E5D42;
+  --cobalt: var(--indigo);   /* every old cobalt accent becomes indigo */
+  /* CLIPO keeps its own blueprint blue: its drawings and scan are drawn in it */
+  --rule: rgba(32, 32, 32, .18);
+}
+
+/* ---------- paper grain over everything ---------- */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none;
+  opacity: .5; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .13 0 0 0 0 .11 0 0 0 0 .08 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- progress strip under the nav: a chain of diamonds that prints as you scroll ---------- */
+.ak-prog { position: fixed; left: 0; right: 0; top: 0; height: 5px; z-index: 60; pointer-events: none; }
+.ak-prog i { display: block; height: 100%; clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='5'%3E%3Cpath d='M5 0 10 2.5 5 5 0 2.5Z' fill='%23C4492F'/%3E%3C/svg%3E") repeat-x 0 0 / 10px 5px; }
+.nav { border-bottom-color: transparent; }
+.nav ul { position: relative; }
+.ak-navstar { position: absolute; right: 0; bottom: 6px; width: 9px; height: 9px; pointer-events: none; opacity: 0;
+  background: var(--vermilion); clip-path: polygon(50% 0, 62% 30%, 100% 50%, 62% 70%, 50% 100%, 38% 70%, 0 50%, 38% 30%); }
+
+/* ---------- ajrakh band: a border printed block by block ---------- */
+.ak-band { display: flex; overflow: hidden; height: 46px; padding-block: 5px; border-block: 3px double var(--ink);
+  margin-inline: 0; background: var(--paper); }
+.ak-band i { flex: none; width: 36px; height: 36px; background: var(--ak-ink) center / 100% 100%; }
+.ak-band-light { border-color: var(--paper); background: transparent; margin: 0 calc(-1 * var(--m)) clamp(40px, 6vw, 72px); }
+.ak-band-light i { background-image: var(--ak-light); }
+.s4 { padding-bottom: clamp(28px, 4vw, 48px) !important; }
+.s4 .ak-band { border-color: var(--maroon); background: transparent; margin: clamp(40px, 6vw, 72px) calc(-1 * var(--m)) 0; }
+.s4 .ak-band i { background-image: var(--ak-kit); }
+
+/* ---------- project numbers: an 8-point star in the left margin ---------- */
+.ak-no { position: absolute; top: clamp(28px, 4vw, 56px); left: calc(var(--m) / 2); translate: -50% 0; width: 38px; height: 38px;
+  display: grid; place-items: center; font: 500 11px/1 var(--body); letter-spacing: .02em; z-index: 2; }
+.ak-no svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.s1 .ak-no { color: var(--madder); }
+
+/* ---------- container 02 wears the print ---------- */
+/* hero intro runs a little longer here */
+.hero .intro { max-width: 46ch; }
+
+/* ---------- hero: lotus full stop, hand-drawn ring ---------- */
+.ak-dot { position: relative; display: inline-block; }
+.ak-dot .lotus { position: absolute; left: -.02em; bottom: .1em; width: .42em; height: .36em; opacity: 0; scale: .2; transform-origin: 50% 100%;
+  transition: opacity .3s, scale .5s var(--ease); }
+.ak-dot > span { display: inline-block; transition: opacity .25s, translate .4s var(--ease); }
+h1:hover .ak-dot > span { opacity: 0; translate: 0 .2em; }
+h1:hover .ak-dot .lotus { opacity: 1; scale: 1; }
+.lotus { fill: none; stroke: var(--vermilion); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.lotus path:not(:last-child) { fill: color-mix(in srgb, var(--vermilion) 16%, transparent); }
+.ak-ring { position: relative; white-space: nowrap; }
+.ak-ring svg { position: absolute; left: -7%; top: -34%; width: 114%; height: 170%; overflow: visible; pointer-events: none; }
+.ak-ring path { fill: none; stroke: var(--vermilion); stroke-width: 1.8; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.ak-motion .ak-ring path, .ak-motion .ak-end path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+/* ---------- steam placard: ajrakh corners round the render ---------- */
+.s2 .plate { position: relative; }
+.ak-corner { position: absolute; width: 30px; height: 30px; z-index: 3; pointer-events: none; color: var(--paper); }
+.ak-corner svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.3; }
+.ak-corner.tl { left: -12px; top: -12px; } .ak-corner.tr { right: -12px; top: -12px; rotate: 90deg; }
+.ak-corner.br { right: -12px; bottom: -12px; rotate: 180deg; } .ak-corner.bl { left: -12px; bottom: -12px; rotate: 270deg; }
+
+/* ---------- intermissions ---------- */
+.ak-inter { position: relative; margin-inline: 0; padding: clamp(40px, 7vw, 96px) var(--m); overflow: hidden; }
+.ak-k { font: 500 12px/1 var(--body); letter-spacing: .02em; color: var(--vermilion); margin: 0 0 18px; display: flex; align-items: center; gap: 10px; }
+.ak-k::before { content: ""; width: 9px; height: 9px; background: currentColor; clip-path: polygon(50% 0, 62% 30%, 100% 50%, 62% 70%, 50% 100%, 38% 70%, 0 50%, 38% 30%); }
+
+/* A · the steamer, far too big */
+.ak-float { background: var(--paper); padding: 0; }
+.ak-float-stage { position: relative; height: 100vh; height: 100svh; padding: clamp(28px, 5vw, 64px) var(--m); }
+.ak-float .ak-big { position: relative; z-index: 1; font: 500 clamp(64px, 13vw, 220px)/.84 var(--head); letter-spacing: -.06em; margin: 0; color: var(--ink); }
+.ak-giant { position: absolute; z-index: 2; left: 52%; top: 50%; height: 86vh; width: auto; max-width: none; translate: -50% -50%; filter: drop-shadow(0 30px 40px rgba(32,32,32,.18)); will-change: transform; }
+.ak-note { position: absolute; z-index: 3; margin: 0; font: 400 13px/1.35 var(--body); max-width: 22ch; padding-left: 14px; border-left: 1px solid var(--vermilion); }
+.ak-note b { display: block; font: 500 clamp(28px, 3vw, 44px)/1 var(--head); letter-spacing: -.03em; color: var(--vermilion); margin-bottom: 4px; }
+.ak-note.n1 { right: var(--m); top: 22%; }
+
+/* breather · between the last project and the pattern */
+.ak-breath { position: relative; background: var(--paper); }
+.ak-motion .ak-breath { height: 260vh; }
+.ak-breath-stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+.ak-bwrap { position: relative; width: 22vmin; height: 22vmin; flex: none; }
+.ak-bstar { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--indigo); will-change: transform; }
+.ak-bt { position: relative; z-index: 1; margin: 13vmin 0 0; display: grid; text-align: center; font: 500 clamp(40px, 6vw, 96px)/1 var(--head); letter-spacing: -.05em; color: var(--ink); }
+.ak-motion .ak-bt span { grid-area: 1 / 1; }
+.ak-motion .ak-bt .out { opacity: 0; }
+.ak-bs { position: absolute; left: 0; right: 0; bottom: 9vh; margin: 0; text-align: center; font: 400 14px/1.4 var(--body); color: var(--grey); }
+.ak-field .ak-next { margin-top: 14px; color: #E9A58F; }
+
+/* B · one block, printed over and over */
+.ak-field { background: var(--indigo); color: var(--paper); }
+.ak-field-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); align-items: end; margin-bottom: clamp(32px, 5vw, 64px); }
+.ak-field-txt { grid-column: 1 / 7; }
+.ak-field .ak-k { color: #E9A58F; }
+.ak-field h2 { font: 500 clamp(40px, 5.6vw, 92px)/.9 var(--head); letter-spacing: -.05em; margin: 0 0 22px; }
+.ak-field p { max-width: 42ch; margin: 0; color: rgba(241,234,219,.82); }
+.ak-block { grid-column: 10 / 13; justify-self: end; width: min(100%, 300px); margin: 0; }
+.ak-block svg { width: 100%; aspect-ratio: 1; display: block; overflow: visible; }
+.ak-block svg * { fill: none; stroke: var(--paper); stroke-width: .7; }
+.ak-block svg .fill { fill: var(--madder); stroke: none; }
+.ak-block svg .dot { fill: var(--paper); stroke: none; }
+.ak-block svg .guide { stroke: rgba(241,234,219,.35); stroke-dasharray: 1.5 1.5; }
+.ak-block figcaption { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font: 400 12px/1.3 var(--body); color: rgba(241,234,219,.45); }
+.ak-block figcaption span { transition: color .3s; }
+.ak-block figcaption span.on { color: var(--paper); }
+
+.ak-grid { display: grid; grid-template-columns: repeat(var(--cols, 16), 1fr); border: 1px solid rgba(241,234,219,.35); touch-action: pan-y; }
+.ak-grid i { aspect-ratio: 1; position: relative; perspective: 500px; }
+.ak-grid i b, .ak-grid i u { position: absolute; inset: 0; backface-visibility: hidden; transition: transform .7s var(--ease); }
+.ak-grid i b { background: var(--ak-light) center / 100% 100%; }
+.ak-grid i u { background: var(--ak-ink) center / 100% 100% var(--paper); transform: rotateY(180deg); text-decoration: none; }
+.ak-grid i.on b { transform: rotateY(-180deg); }
+.ak-grid i.on u { transform: rotateY(0); }
+.ak-grid i.lotus-tile u { background: var(--paper); display: grid; place-items: center; }
+.ak-grid i.lotus-tile u .lotus { width: 72%; height: 72%; }
+
+/* ---------- about: portrait behind a jaali ---------- */
+.ak-jw { position: relative; grid-column: 1 / 5; align-self: start; }
+.ak-jw .portrait { grid-column: auto; }
+.ak-jw canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---------- jaali screen between pages ---------- */
+.ak-screen { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 200; pointer-events: none; display: block; }
+.ak-screen.busy { pointer-events: auto; }
+
+/* ---------- footer lotus ---------- */
+footer { align-items: center; }
+.ak-end .lotus { width: 34px; height: 28px; display: block; }
+.ak-end .lotus path { fill: none; }
+
+/* ---------- project pages ---------- */
+.progress { display: none; }   /* the diamond strip replaces the old blue bar */
+.ak-cn { position: relative; display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 10px; font: 500 12px/1 var(--body); }
+.ak-cn svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--vermilion); stroke-width: 1.4; }
+.ch-head .n .ak-cn { display: grid; color: inherit; font-weight: 500; }
+.ak-case .ak-band { margin-top: clamp(40px, 6vw, 72px); }
+.ak-case .t-blueprint .ak-cn svg, .t-blueprint .ak-cn svg { stroke: currentColor; }
+
+/* ---------- phones ---------- */
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  .ak-no { display: none; }
+  .ak-band { height: 36px; padding-block: 4px; }
+  .ak-band i { width: 26px; height: 26px; }
+  .ak-float-stage { height: 92svh; }
+  .ak-giant { height: 54svh; left: 56%; top: 50%; }
+  .ak-note.n1 { top: auto; bottom: 7%; right: var(--m); }
+  .ak-field-txt, .ak-block { grid-column: 1 / -1; }
+  .ak-block { max-width: 240px; margin-top: 32px; }
+  .ak-jw { grid-column: 1 / -1; max-width: 320px; margin-bottom: 36px; }
+  .ak-jw .portrait { margin-bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-grid i b, .ak-grid i u, .ak-dot .lotus, .ak-dot > span { transition: none; }
+}

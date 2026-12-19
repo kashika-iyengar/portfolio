@@ -8,8 +8,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared.css">
 <link rel="stylesheet" href="case.css">
+<link rel="stylesheet" href="ajrakh.css">
 </head>
-<body id="top" class="t-marigold">
+<body id="top" class="ak-case t-marigold">
+<canvas class="ak-screen" id="akScreen" aria-hidden="true"></canvas>
+<div class="ak-prog" aria-hidden="true"><i id="akProg"></i></div>
 <nav class="nav" aria-label="Main">
   <a class="brand" href="index.html">Kashika Iyengar<span>Industrial designer, Mumbai</span></a>
   <ul>
@@ -17,6 +20,7 @@
     <li><a href="index.html#about">About</a></li>
     <li><a href="index.html#contact">Contact</a></li>
   </ul>
+  <span class="ak-navstar" id="akNavStar" aria-hidden="true"></span>
 </nav>
 <main>
 <header class="grid wrap open">
@@ -271,7 +275,8 @@
   <figure><img src="assets/work/inside-out/teardown.webp" alt="The Agaro Signify laid out after the teardown" width="1500" height="2000" loading="lazy" decoding="async"></figure>
 </section>
 </main>
-<footer class="meta"><span>© 2026 Kashika Iyengar · Mumbai</span><a class="tlink" href="#top">Back to top</a></footer>
+<div class="ak-band" aria-hidden="true"></div>
+<footer class="meta"><span>© 2026 Kashika Iyengar · Mumbai</span><span class="ak-end"><svg class="lotus" viewBox="0 0 48 40" aria-hidden="true"><path pathLength="1" d="M24 36C19 28 19 16 24 4c5 12 5 24 0 32Z"/><path pathLength="1" d="M23 36C15 32 11 22 12 12c7 5 11 14 11 24Z"/><path pathLength="1" d="M25 36c8-4 12-14 11-24-7 5-11 14-11 24Z"/><path pathLength="1" d="M22 36C12 36 5 30 3 22c8 0 15 6 19 14Z"/><path pathLength="1" d="M26 36c10 0 17-6 19-14-8 0-15 6-19 14Z"/><path pathLength="1" d="M8 37.5h32"/></svg></span><a class="tlink" href="#top">Back to top</a></footer>
 <div class="progress" aria-hidden="true"></div>
 <script>
 /* Motion on project pages. Everything is skipped when the reader asks for reduced motion. */
@@ -312,5 +317,8 @@
   }
 }
 </script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="ajrakh.js"></script>
 </body>
 </html>

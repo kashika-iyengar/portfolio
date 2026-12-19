@@ -276,7 +276,7 @@
   .gal-grid figure { margin: 0; }
   .gal-grid img { display: block; width: 100%; height: auto; }
   .gal-grid figcaption { margin-top: 8px; }
-  .gal.t-dark { --gal-bg: #151515; background: #151515; color: #F3F1EB; }
+  .gal.t-dark { --gal-bg: #151515; background: #151515; color: #F1EADB; }
   .gal.t-dark .meta { color: rgba(243,241,235,.6); }
   .gal.t-kraft-g { --gal-bg: #DCCDB0; background: #DCCDB0; }
   .gal.t-kraft-g .meta { color: rgba(32,32,32,.62); }
@@ -527,8 +527,11 @@
   .gal-h { border-top: 0; padding-top: 0; }
   .mx-head::before, .mx-head::after { background: transparent; }
 </style>
+<link rel="stylesheet" href="ajrakh.css">
 </head>
 <body>
+<canvas class="ak-screen" id="akScreen" aria-hidden="true"></canvas>
+<div class="ak-prog" aria-hidden="true"><i id="akProg"></i></div>
 <nav class="nav" aria-label="Main">
   <a class="brand" href="#top">Kashika Iyengar<span>Industrial designer, Mumbai</span></a>
   <ul>
@@ -536,14 +539,15 @@
     <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
+  <span class="ak-navstar" id="akNavStar" aria-hidden="true"></span>
 </nav>
 
 <!-- 01 HERO ------------------------------------------------------------ -->
 <header class="hero wrap" id="top">
   <div class="grid hero-top">
     <div style="grid-column: 1 / 8">
-      <h1>Hi, I’m Kashika.</h1>
-      <p class="intro">I’m an industrial designer in Mumbai. I watch how people use everyday objects and design around what gets in their way.</p>
+      <h1>Hi, I’m Kashika<span class="ak-dot"><span>.</span><svg class="lotus" viewBox="0 0 48 40" aria-hidden="true"><path pathLength="1" d="M24 36C19 28 19 16 24 4c5 12 5 24 0 32Z"/><path pathLength="1" d="M23 36C15 32 11 22 12 12c7 5 11 14 11 24Z"/><path pathLength="1" d="M25 36c8-4 12-14 11-24-7 5-11 14-11 24Z"/><path pathLength="1" d="M22 36C12 36 5 30 3 22c8 0 15 6 19 14Z"/><path pathLength="1" d="M26 36c10 0 17-6 19-14-8 0-15 6-19 14Z"/><path pathLength="1" d="M8 37.5h32"/></svg></span></h1>
+      <p class="intro">I’m an industrial designer in Mumbai. I spend my time on objects, forms, materials and mechanisms, and now and then get carried away by patterns and geometry that probably deserve their own little universe. Here, serious design gets a little room to <span class="ak-ring">misbehave<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 34C12 16 70 6 116 8c46 2 76 10 74 26-2 16-52 22-100 21C40 54 6 48 10 30 13 18 40 10 72 8"/></svg></span>. Some things move. Some make no sense. All of it is intentional.</p>
     </div>
     <div class="info" id="info" aria-live="polite"></div>
   </div>
@@ -559,19 +563,19 @@
         <rect x="874" y="360" width="40" height="10" fill="#202020"/>
         <!-- cab -->
         <path d="M884 386 V176 H1066 L1146 246 H1168 V386 Z" fill="#202020"/>
-        <path d="M1004 192 H1062 L1124 246 H1004 Z" fill="#F3F1EB"/>
-        <path d="M994 196 V376" stroke="#F3F1EB" stroke-width="1.5"/>
-        <path d="M1150 268 H1168 M1150 282 H1168 M1150 296 H1168 M1150 310 H1168" stroke="#F3F1EB" stroke-width="1.5"/>
-        <rect x="1160" y="330" width="22" height="10" fill="#3155D9"/>
+        <path d="M1004 192 H1062 L1124 246 H1004 Z" fill="#F1EADB"/>
+        <path d="M994 196 V376" stroke="#F1EADB" stroke-width="1.5"/>
+        <path d="M1150 268 H1168 M1150 282 H1168 M1150 296 H1168 M1150 310 H1168" stroke="#F1EADB" stroke-width="1.5"/>
+        <rect x="1160" y="330" width="22" height="10" fill="#C4492F"/>
         <rect x="1150" y="362" width="34" height="24" fill="#202020"/>
         <rect x="896" y="96" width="10" height="84" fill="#202020"/>
-        <rect x="960" y="250" width="24" height="5" fill="#F3F1EB"/>
-        <path d="M946 378 a42 42 0 0 1 128 0" fill="none" stroke="#F3F1EB" stroke-width="1.5"/>
+        <rect x="960" y="250" width="24" height="5" fill="#F1EADB"/>
+        <path d="M946 378 a42 42 0 0 1 128 0" fill="none" stroke="#F1EADB" stroke-width="1.5"/>
         <!-- wheels -->
-        <g class="wheel"><circle cx="140" cy="404" r="32" fill="#202020"/><circle cx="140" cy="404" r="14" fill="#F3F1EB"/><path d="M140 390 V418 M126 404 H154" stroke="#202020" stroke-width="3"/></g>
-        <g class="wheel"><circle cx="212" cy="404" r="32" fill="#202020"/><circle cx="212" cy="404" r="14" fill="#F3F1EB"/><path d="M212 390 V418 M198 404 H226" stroke="#202020" stroke-width="3"/></g>
-        <g class="wheel"><circle cx="1010" cy="404" r="32" fill="#202020"/><circle cx="1010" cy="404" r="14" fill="#F3F1EB"/><path d="M1010 390 V418 M996 404 H1024" stroke="#202020" stroke-width="3"/></g>
-        <g class="wheel"><circle cx="1110" cy="404" r="32" fill="#202020"/><circle cx="1110" cy="404" r="14" fill="#F3F1EB"/><path d="M1110 390 V418 M1096 404 H1124" stroke="#202020" stroke-width="3"/></g>
+        <g class="wheel"><circle cx="140" cy="404" r="32" fill="#202020"/><circle cx="140" cy="404" r="14" fill="#F1EADB"/><path d="M140 390 V418 M126 404 H154" stroke="#202020" stroke-width="3"/></g>
+        <g class="wheel"><circle cx="212" cy="404" r="32" fill="#202020"/><circle cx="212" cy="404" r="14" fill="#F1EADB"/><path d="M212 390 V418 M198 404 H226" stroke="#202020" stroke-width="3"/></g>
+        <g class="wheel"><circle cx="1010" cy="404" r="32" fill="#202020"/><circle cx="1010" cy="404" r="14" fill="#F1EADB"/><path d="M1010 390 V418 M996 404 H1024" stroke="#202020" stroke-width="3"/></g>
+        <g class="wheel"><circle cx="1110" cy="404" r="32" fill="#202020"/><circle cx="1110" cy="404" r="14" fill="#F1EADB"/><path d="M1110 390 V418 M1096 404 H1124" stroke="#202020" stroke-width="3"/></g>
       </svg>
       <!-- containers are added by script -->
     </div>
@@ -579,6 +583,7 @@
     <div class="hint meta"><span>Four projects on board, one in each container.</span></div>
   </div>
 </header>
+<div class="ak-band" aria-hidden="true"></div>
 
 <!-- SHEET 01 · OBJECT MATRIX — objects are the <a class="obj"> lines; each has an image, a label and the project it links to -->
 <section class="sheet sp" id="matrix" aria-labelledby="mx-h">
@@ -812,6 +817,17 @@
   </div>
 </section>
 
+
+<!-- AJRAKH · INTERMISSION A — the steamer at the wrong scale -->
+<section class="ak-inter ak-float" id="akFloat" aria-label="Intermission">
+  <div class="ak-float-stage">
+    <p class="ak-k">Intermission</p>
+    <p class="ak-big">Not to<br>scale.</p>
+    <img class="ak-giant" src="assets/work/steam-redrawn/persp1.webp" alt="My steamer, drawn much bigger than it is" loading="lazy">
+    <p class="ak-note n1"><b>302 mm</b>The real one is this tall.</p>
+  </div>
+</section>
+
 <!-- SHEET 04 · NAIL CUTTER — CLIPO (cobalt blueprint, with the scan) -->
 <section class="sheet s3" id="nail-cutter" aria-labelledby="h-cl">
   <div class="bp">
@@ -876,6 +892,33 @@
       <div><b>51.9%</b>say lack of time is the biggest barrier</div>
     </div>
   </div>
+</section>
+
+
+<!-- AJRAKH · BREATHER — one star breathes in and out, then becomes the indigo of the next section -->
+<section class="ak-breath" id="akBreath" aria-label="A breather">
+  <div class="ak-breath-stage">
+    <div class="ak-bwrap"><svg class="ak-bstar" viewBox="0 0 40 40" aria-hidden="true"><path d="M20.00 1.00L25.59 6.51L33.44 6.56L33.49 14.41L39.00 20.00L33.49 25.59L33.44 33.44L25.59 33.49L20.00 39.00L14.41 33.49L6.56 33.44L6.51 25.59L1.00 20.00L6.51 14.41L6.56 6.56L14.41 6.51Z"/></svg></div>
+    <p class="ak-bt"><span class="in">Breathe in.</span><span class="out">Breathe out.</span></p>
+    <p class="ak-bs">Four projects down. The archive is next.</p>
+  </div>
+</section>
+
+<!-- AJRAKH · INTERMISSION B — the block every border comes from -->
+<section class="ak-inter ak-field" id="akField" aria-labelledby="ak-f-h">
+  <div class="ak-field-top">
+    <div class="ak-field-txt">
+      <p class="ak-k">Intermission</p>
+      <h2 id="ak-f-h">One block, printed over and over.</h2>
+      <p>Ajrakh is printed by hand, one wooden block at a time. Every border on this site comes from this one block.</p>
+      <p class="ak-next">Next, another textile craft: my Bandhani catalogue, with the renders and interactive visuals in the archive.</p>
+    </div>
+    <figure class="ak-block" aria-hidden="true">
+      <svg viewBox="-9 -9 78 78" id="akBlock"></svg>
+      <figcaption><span data-s="0">Square</span><span data-s="1">Turned 45°</span><span data-s="2">Star</span><span data-s="3">Corner rings</span><span data-s="4">Madder centre</span></figcaption>
+    </figure>
+  </div>
+  <div class="ak-grid" id="akGrid" aria-hidden="true"></div>
 </section>
 
 <!-- SHEET 07 · ARCHIVE — three openable groups. Each tile opens the <dialog> with the same id further down.
@@ -975,6 +1018,7 @@
   </div>
 </dialog>
 
+<div class="ak-band" aria-hidden="true"></div>
 <!-- SHEET 08 · ABOUT (kraft) — portrait goes in the grey box -->
 <section class="sheet" id="about" aria-labelledby="h-ab">
   <p class="about-big" id="h-ab">About<br>me.</p>
@@ -1008,8 +1052,9 @@
 
 <!-- SHEET 09 · CONTACT (cobalt) — put your email and links in place of "to come" -->
 <section class="sheet" id="contact" aria-labelledby="h-co">
+  <div class="ak-band ak-band-light" aria-hidden="true"></div>
   <div class="grid contact">
-    <h2 id="h-co">I’m looking for internships and collaborations.</h2>
+    <h2 id="h-co">Want the longer story behind any of this?</h2>
     <div class="lines">
       <div><span>Email</span><a class="mail" href="mailto:kashika.iyengar1@gmail.com">kashika.iyengar1@gmail.com</a></div>
       <div><span>LinkedIn</span><a class="mail" href="https://www.linkedin.com/in/kashika-iyengar-02a76631a/" target="_blank" rel="noopener">linkedin.com/in/kashika-iyengar</a></div>
@@ -1019,7 +1064,7 @@
   </div>
 </section>
 
-<footer class="meta"><span>© 2026 Kashika Iyengar · Mumbai</span><a class="tlink" href="#top">Back to top</a></footer>
+<footer class="meta"><span>© 2026 Kashika Iyengar · Mumbai</span><span class="ak-end"><svg class="lotus" viewBox="0 0 48 40" aria-hidden="true"><path pathLength="1" d="M24 36C19 28 19 16 24 4c5 12 5 24 0 32Z"/><path pathLength="1" d="M23 36C15 32 11 22 12 12c7 5 11 14 11 24Z"/><path pathLength="1" d="M25 36c8-4 12-14 11-24-7 5-11 14-11 24Z"/><path pathLength="1" d="M22 36C12 36 5 30 3 22c8 0 15 6 19 14Z"/><path pathLength="1" d="M26 36c10 0 17-6 19-14-8 0-15 6-19 14Z"/><path pathLength="1" d="M8 37.5h32"/></svg></span><a class="tlink" href="#top">Back to top</a></footer>
 
 
 <script>
@@ -1368,5 +1413,8 @@
   });
 })();
 </script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="ajrakh.js"></script>
 </body>
 </html>
