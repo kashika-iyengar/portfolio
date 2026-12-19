@@ -207,9 +207,9 @@ body.t-blueprint {
 /* ---- how it went: the process timeline at the top of each project ---- */
 .tl { padding-block: clamp(40px, 7vh, 72px) clamp(24px, 4vh, 40px); }
 .tl-h { font: 500 13px/1 var(--body); margin: 0 0 22px; }
-.tl ol { max-width: calc(var(--n, 6) * 250px); list-style: none; margin: 0; padding: 0 0 18px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr); gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.tl ol { max-width: calc(var(--n, 6) * 250px); list-style: none; margin: 0; padding: 0 0 18px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(130px, 1fr); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
 .tl li { position: relative; padding-top: 30px; scroll-snap-align: start; }
-.tl li::before { content: ""; position: absolute; top: 6px; left: 0; right: -22px; height: 1px; background: var(--rule); }
+.tl li::before { content: ""; position: absolute; top: 6px; left: 0; right: -20px; height: 1px; background: var(--rule); }
 .tl li:last-child::before { right: 0; }
 .tl li::after { content: ""; position: absolute; top: 1px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); }
 .tl li.turn::after { background: var(--cobalt); border-color: var(--cobalt); }
@@ -225,5 +225,8 @@ body.t-blueprint {
 .tl-n { display: block; font: 400 13px/1.4 var(--body); color: var(--grey); max-width: 26ch; }
 .t-blueprint .tl-ph { background: #F3F1EB; }
 .t-blueprint .tl img[src$="parts.webp"], .t-blueprint .tl img[src$="hands.webp"] { filter: none; mix-blend-mode: normal; object-fit: contain !important; }
+.tl-w { display: block; margin-top: 8px; padding-left: 10px; border-left: 1.5px solid var(--cobalt); font: 400 13px/1.4 var(--body); color: var(--ink); max-width: 26ch; }
+.reflect .item p { color: var(--ink); font: 400 clamp(17px, 1.5vw, 21px)/1.4 var(--head); letter-spacing: -0.01em; max-width: 30ch; }
+.reflect .item b.k { color: var(--grey); font-size: 12px; margin-bottom: 14px; }
 @media (max-width: 760px) { .tl ol { grid-auto-columns: 58%; margin-right: calc(-1 * var(--m)); padding-right: var(--m); } }
 @media (prefers-reduced-motion: reduce) { .tl-ph { transition: none; } }
